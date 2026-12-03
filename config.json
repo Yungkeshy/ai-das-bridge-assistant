@@ -1,0 +1,161 @@
+{
+  "version": "browser v2 \u00b7 2026-12-03",
+  "class_names": [
+    "Crack",
+    "Spalling",
+    "Honeycomb",
+    "Hole",
+    "Exposed rebar",
+    "Seepage",
+    "Background"
+  ],
+  "background_id": 6,
+  "model": {
+    "file": "model.onnx",
+    "size_mb": 16,
+    "label": "EfficientNet-B0",
+    "run": "full_efficientnet_s3",
+    "temperature": 2.588045358657837,
+    "threshold": 0.7300000000000002,
+    "coverage": 0.6789487245555269,
+    "answered_accuracy": 0.901707779886148,
+    "official_accuracy": 0.7761846901579587,
+    "official_macro_f1": 0.6758853322787589
+  },
+  "calibration": "the official validation set (3,881 patches)",
+  "evidence": {
+    "networks": [
+      {
+        "network": "ResNet-18",
+        "accuracy": "73.4% \u00b1 3.7",
+        "macro_f1": "61.6% \u00b1 4.8",
+        "balanced_accuracy": "75.8% \u00b1 3.6",
+        "pointing_game": "74.9% \u00b1 1.2",
+        "params": "11.2 M"
+      },
+      {
+        "network": "EfficientNet-B0",
+        "accuracy": "75.6% \u00b1 2.0",
+        "macro_f1": "65.4% \u00b1 2.2",
+        "balanced_accuracy": "77.3% \u00b1 0.2",
+        "pointing_game": "79.2% \u00b1 1.0",
+        "params": "4.0 M"
+      },
+      {
+        "network": "ResNet-50",
+        "accuracy": "74.6% \u00b1 4.3",
+        "macro_f1": "64.5% \u00b1 4.0",
+        "balanced_accuracy": "76.6% \u00b1 2.3",
+        "pointing_game": "66.9% \u00b1 2.5",
+        "params": "23.5 M"
+      },
+      {
+        "network": "ConvNeXt-Tiny",
+        "accuracy": "79.5% \u00b1 1.2",
+        "macro_f1": "69.7% \u00b1 1.4",
+        "balanced_accuracy": "77.8% \u00b1 0.6",
+        "pointing_game": "57.2% \u00b1 1.7",
+        "params": "27.8 M"
+      },
+      {
+        "network": "Swin-T",
+        "accuracy": "77.6% \u00b1 2.0",
+        "macro_f1": "68.1% \u00b1 2.9",
+        "balanced_accuracy": "80.4% \u00b1 1.7",
+        "pointing_game": "66.5% \u00b1 0.5",
+        "params": "27.5 M"
+      }
+    ],
+    "per_class": {
+      "Crack": {
+        "ResNet-18": "60.2% \u00b1 7.1",
+        "EfficientNet-B0": "67.4% \u00b1 2.2",
+        "ResNet-50": "67.6% \u00b1 2.6",
+        "ConvNeXt-Tiny": "72.0% \u00b1 0.7",
+        "Swin-T": "70.1% \u00b1 1.2"
+      },
+      "Spalling": {
+        "ResNet-18": "80.0% \u00b1 2.8",
+        "EfficientNet-B0": "81.4% \u00b1 1.8",
+        "ResNet-50": "80.3% \u00b1 4.6",
+        "ConvNeXt-Tiny": "84.9% \u00b1 1.2",
+        "Swin-T": "82.8% \u00b1 2.4"
+      },
+      "Honeycomb": {
+        "ResNet-18": "42.8% \u00b1 3.6",
+        "EfficientNet-B0": "44.3% \u00b1 5.1",
+        "ResNet-50": "44.2% \u00b1 2.7",
+        "ConvNeXt-Tiny": "48.3% \u00b1 1.0",
+        "Swin-T": "50.1% \u00b1 2.7"
+      },
+      "Hole": {
+        "ResNet-18": "50.2% \u00b1 13.8",
+        "EfficientNet-B0": "61.9% \u00b1 4.7",
+        "ResNet-50": "62.3% \u00b1 4.8",
+        "ConvNeXt-Tiny": "69.5% \u00b1 7.6",
+        "Swin-T": "67.2% \u00b1 11.3"
+      },
+      "Exposed rebar": {
+        "ResNet-18": "76.2% \u00b1 5.3",
+        "EfficientNet-B0": "78.5% \u00b1 3.8",
+        "ResNet-50": "78.6% \u00b1 3.4",
+        "ConvNeXt-Tiny": "81.6% \u00b1 2.9",
+        "Swin-T": "80.9% \u00b1 2.2"
+      },
+      "Seepage": {
+        "ResNet-18": "46.4% \u00b1 4.7",
+        "EfficientNet-B0": "48.7% \u00b1 4.3",
+        "ResNet-50": "43.8% \u00b1 10.2",
+        "ConvNeXt-Tiny": "54.2% \u00b1 0.1",
+        "Swin-T": "49.0% \u00b1 7.5"
+      },
+      "Background": {
+        "ResNet-18": "75.5% \u00b1 2.6",
+        "EfficientNet-B0": "75.3% \u00b1 1.5",
+        "ResNet-50": "75.0% \u00b1 2.4",
+        "ConvNeXt-Tiny": "77.4% \u00b1 0.4",
+        "Swin-T": "76.8% \u00b1 1.6"
+      },
+      "macro F1": {
+        "ResNet-18": "61.6% \u00b1 4.8",
+        "EfficientNet-B0": "65.4% \u00b1 2.2",
+        "ResNet-50": "64.5% \u00b1 4.0",
+        "ConvNeXt-Tiny": "69.7% \u00b1 1.4",
+        "Swin-T": "68.1% \u00b1 2.9"
+      }
+    },
+    "findings": [
+      "The most accurate network (ConvNeXt-Tiny) pointed at the annotated defect least often (57% of patches), EfficientNet-B0 most often (79%): accuracy alone does not show where a network looks.",
+      "15% of the defect patches in GYU-DET show a second defect type; on such test patches the networks named a defect type that is present 92%\u201396% of the time, but matched the single dataset label only 57%\u201362% of the time.",
+      "In a pilot audit of 30 test patches, all 3 annotators flagged a label problem in 7% and at least one in 33% (pairwise Cohen's kappa 0.33\u20130.48): even trained people disagree about some labels.",
+      "Spalling makes up 56% of the test set, so accuracy alone flatters a network; macro F1 weighs every defect type equally."
+    ],
+    "limits": [
+      "Trained and tested on one public dataset (GYU-DET: photos of concrete beam bridges). Photos of other structures, materials, cameras or lighting may give worse results.",
+      "Patch classification: the tool names the defect type of an area. It does not outline defects, measure crack width or spall depth, or rate condition.",
+      "Weakest defect types: honeycomb and seepage (F1 48.3% \u00b1 1.0 and 54.2% \u00b1 0.1 for the most accurate network) \u2014 check those answers with extra care.",
+      "Damaged photos (blur, camera shake, noise, JPEG compression, poor exposure) lower accuracy: in our tests by up to 56 points at the strongest level. Retake poor photos.",
+      "Heat-maps show where one network looked. They are a hint, not proof, and they differ between networks.",
+      "Not validated against field inspections. Every decision stays with a qualified inspector."
+    ],
+    "mixed_share": 0.145964949380138,
+    "test_note": "Official GYU-DET test set: 4,115 patches with one defect type (or none); mean \u00b1 SD over three training runs per network. Accuracy counts every patch equally; macro F1 and balanced accuracy weigh every defect type equally."
+  },
+  "about": "A research prototype from the AI-DAS project (AI4RISE Lab, Kennesaw State University), trained on the public GYU-DET photos of concrete beam bridges. It has not been validated for real inspections: use it as a screening aid for a qualified inspector, never instead of one.",
+  "examples": [
+    "examples/test_12336_000.jpg",
+    "examples/test_12616_001.jpg",
+    "examples/test_12375_002.jpg",
+    "examples/test_7249_000.jpg",
+    "examples/test_7865_000.jpg",
+    "examples/test_7687_000.jpg"
+  ],
+  "photo_examples": [
+    "examples/test_12335_1600.jpg",
+    "examples/test_12336_1600.jpg",
+    "examples/test_12357_1600.jpg",
+    "examples/test_12363_1600.jpg"
+  ],
+  "max_photos": 40,
+  "max_review_squares": 12
+}
