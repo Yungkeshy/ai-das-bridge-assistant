@@ -1,5 +1,6 @@
 {
-  "version": "browser v2 \u00b7 2026-12-03",
+  "version": "browser v3 \u00b7 2026-12-04",
+  "build": "20261204013131",
   "class_names": [
     "Crack",
     "Spalling",
@@ -10,17 +11,97 @@
     "Background"
   ],
   "background_id": 6,
-  "model": {
-    "file": "model.onnx",
-    "size_mb": 16,
-    "label": "EfficientNet-B0",
-    "run": "full_efficientnet_s3",
-    "temperature": 2.588045358657837,
-    "threshold": 0.7300000000000002,
-    "coverage": 0.6789487245555269,
-    "answered_accuracy": 0.901707779886148,
-    "official_accuracy": 0.7761846901579587,
-    "official_macro_f1": 0.6758853322787589
+  "models": [
+    {
+      "key": "full_baseline_s3",
+      "label": "ResNet-18",
+      "model_name": "resnet18",
+      "files": [
+        "models/full_baseline_s3.onnx"
+      ],
+      "bytes": 22371789,
+      "temperature": 1.5141310691833496,
+      "threshold": 0.7200000000000002,
+      "coverage": 0.6475135274413811,
+      "answered_accuracy": 0.9040986868284918,
+      "official_accuracy": 0.7737545565006075,
+      "official_macro_f1": 0.6669842470545636
+    },
+    {
+      "key": "full_efficientnet_s3",
+      "label": "EfficientNet-B0",
+      "model_name": "efficientnet_b0",
+      "files": [
+        "models/full_efficientnet_s3.onnx"
+      ],
+      "bytes": 8118989,
+      "temperature": 2.588045358657837,
+      "threshold": 0.7300000000000002,
+      "coverage": 0.6789487245555269,
+      "answered_accuracy": 0.901707779886148,
+      "official_accuracy": 0.7761846901579587,
+      "official_macro_f1": 0.6758853322787589
+    },
+    {
+      "key": "full_resnet50_s3",
+      "label": "ResNet-50",
+      "model_name": "resnet50",
+      "files": [
+        "models/full_resnet50_s3.onnx.part1",
+        "models/full_resnet50_s3.onnx.part2"
+      ],
+      "bytes": 47044035,
+      "temperature": 1.9779372215270996,
+      "threshold": 0.7200000000000002,
+      "coverage": 0.6542128317443958,
+      "answered_accuracy": 0.9011421819614022,
+      "official_accuracy": 0.7713244228432564,
+      "official_macro_f1": 0.6626979282815153
+    },
+    {
+      "key": "full_convnext_s1",
+      "label": "ConvNeXt-Tiny",
+      "model_name": "convnext_tiny",
+      "files": [
+        "models/full_convnext_s1.onnx.part1",
+        "models/full_convnext_s1.onnx.part2",
+        "models/full_convnext_s1.onnx.part3"
+      ],
+      "bytes": 55838858,
+      "temperature": 2.7728750705718994,
+      "threshold": 0.7200000000000002,
+      "coverage": 0.760113372842051,
+      "answered_accuracy": 0.9010169491525424,
+      "official_accuracy": 0.8034021871202917,
+      "official_macro_f1": 0.7035942398411864
+    },
+    {
+      "key": "full_swin_s3",
+      "label": "Swin-T",
+      "model_name": "swin_t",
+      "files": [
+        "models/full_swin_s3.onnx.part1",
+        "models/full_swin_s3.onnx.part2",
+        "models/full_swin_s3.onnx.part3"
+      ],
+      "bytes": 56916146,
+      "temperature": 1.7779598236083984,
+      "threshold": 0.6900000000000002,
+      "coverage": 0.7461994331357897,
+      "answered_accuracy": 0.9015883977900553,
+      "official_accuracy": 0.7963547995139733,
+      "official_macro_f1": 0.7144487980058456
+    }
+  ],
+  "roles": {
+    "heatmap": "full_efficientnet_s3",
+    "fast": "full_efficientnet_s3",
+    "best": "full_swin_s3"
+  },
+  "ensemble": {
+    "threshold": 0.5700000000000001,
+    "answered_accuracy": 0.9017230376515635,
+    "coverage": 0.8075238340633857
   },
   "calibration": "the official validation set (3,881 patches)",
   "evidence": {
@@ -157,5 +238,6 @@
     "examples/test_12363_1600.jpg"
   ],
   "max_photos": 40,
-  "max_review_squares": 12
+  "max_review_squares": 12,
+  "default_mode": "full_efficientnet_s3"
 }

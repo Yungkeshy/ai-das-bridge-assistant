@@ -2,138 +2,384 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f1f3d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1f3d'/%3E%3Cpath d='M8 44h48M14 44V30M50 44V30M10 30c8-12 36-12 44 0' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24292d">
+<meta name="description" content="Screening aid for photos of concrete bridge elements. Runs in your browser; photos are never uploaded.">
 <title>AI-DAS Bridge Defect Assistant</title>
-<meta name="description" content="Research prototype: screening aid for photos of concrete bridge elements. Runs in your browser; photos never leave your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324292d'/%3E%3Cpath d='M8 42h48M14 42V31M50 42V31M10 31c8-12 36-12 44 0' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='24' r='5' fill='%23f98c0a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f8fb;--panel:#ffffff;--ink:#0f172a;--muted:#5b6578;--line:#dfe5ee;--navy:#0f1f3d;--navy2:#1d3a6b;--accent:#1d3a6b;
-  --ok-bg:#dcfce7;--ok-ink:#166534;--rev-bg:#fef3c7;--rev-ink:#92400e;--none-bg:#e2e8f0;--none-ink:#334155;--amber:#d97706;--track:#e5e9f0}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--panel:#111a2b;--ink:#e6ebf5;--muted:#9aa6bb;--line:#24324a;--accent:#7aa2e3;
-  --ok-bg:#0f3d24;--ok-ink:#a7f3c4;--rev-bg:#4a3407;--rev-ink:#fcd98a;--none-bg:#243146;--none-ink:#cbd5e1;--track:#24324a}}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
-.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
-header.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:22px 26px}
-.tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.15);margin:0 6px 6px 0}
-.hero h1{margin:4px 0 6px;font-size:1.65rem}.hero p{margin:0;color:#dbe4f3;font-size:.95rem}
-.disclaimer{border-left:4px solid var(--amber);background:#fffbeb;color:#78350f;padding:10px 14px;border-radius:8px;font-size:.88rem;margin:12px 0 6px}
-@media (prefers-color-scheme:dark){.disclaimer{background:#2b2108;color:#fcd98a}}
-nav.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 16px}
-nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;font:inherit;font-size:.93rem;color:var(--muted);cursor:pointer}
-nav.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
-section.tab{display:none}section.tab.on{display:block}
-.grid{display:grid;grid-template-columns:5fr 6fr;gap:18px}@media (max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.drop{border:2px dashed var(--line);border-radius:14px;background:var(--panel);text-align:center;padding:18px;cursor:pointer;min-height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
-.drop.over{border-color:var(--accent)}.drop img{max-width:100%;max-height:340px;border-radius:8px}
-label.f{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
-input[type=text],input[type=date],textarea,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--navy2);color:#fff;width:100%;margin-top:12px}
-.btn:hover{background:var(--navy)}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}.btn[disabled]{opacity:.55;cursor:wait}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (max-width:820px){.row4{grid-template-columns:1fr 1fr}}
-.badge{display:inline-block;padding:4px 11px;border-radius:999px;font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}
-.badge.ok{background:var(--ok-bg);color:var(--ok-ink)}.badge.review{background:var(--rev-bg);color:var(--rev-ink)}.badge.none{background:var(--none-bg);color:var(--none-ink)}
-.title{font-size:1.6rem;font-weight:800;margin:8px 0 0}.muted{color:var(--muted);font-size:.86rem}
-.bar{height:8px;border-radius:6px;background:var(--track);overflow:hidden;margin-top:3px}.bar>span{display:block;height:100%}
-.line{display:flex;justify-content:space-between;font-size:.92rem;margin-top:9px}
-.note{font-size:.9rem;margin:10px 0 0}.guide{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
-canvas.view{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpis div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel)}
-.kpis b{display:block;font-size:1.5rem}.kpis span{font-size:.82rem;color:var(--muted)}@media (max-width:620px){.kpis{grid-template-columns:1fr 1fr}}
-table.t{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0 14px}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-table.t th{background:var(--bg)}.tscroll{overflow-x:auto}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:4px 6px 0 0;font-size:.85rem}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
-.thumbs figure{margin:0}.thumbs img,.thumbs canvas{width:100%;border-radius:8px;border:1px solid var(--line)}.thumbs figcaption{font-size:.8rem;color:var(--muted)}
-.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.examples img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
-.status{font-size:.86rem;color:var(--muted);margin-top:8px;min-height:1.2em}.prog{height:6px;background:var(--track);border-radius:6px;overflow:hidden;margin-top:6px}.prog>span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-.prose h3{margin:18px 0 6px}.prose ul{padding-left:20px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px}.steps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
-.steps b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--navy2);color:#fff;align-items:center;justify-content:center;font-size:.8rem;margin-right:8px}
-@media (max-width:620px){.steps{grid-template-columns:1fr}}
-.pick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}.pick label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;background:var(--panel);color:var(--accent)}
-.pick label.cam{background:var(--navy2);color:#fff;border-color:var(--navy2)}@media (pointer:fine){.pick label.cam{display:none}}
-.next{border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.92rem}.next.ok{background:var(--ok-bg);color:var(--ok-ink)}.next.review{background:var(--rev-bg);color:var(--rev-ink)}.next.none{background:var(--none-bg);color:var(--none-ink)}
-.legend{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-top:6px}.legend i{flex:1;height:8px;border-radius:6px;background:linear-gradient(90deg,#000004,#550f6d,#ba3655,#f98c0a,#fcffa4)}
-.hint{font-size:.8rem;color:var(--muted)}.stepno{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:16px 0 2px}
-.legend2{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;color:var(--muted);margin-top:8px}.legend2 span{display:inline-flex;align-items:center;gap:5px}
-footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:22px}
-details summary{cursor:pointer;color:var(--muted);font-size:.88rem;margin-top:10px}
-input[type=range]{width:100%;max-width:380px;accent-color:var(--navy2);margin:4px 0 2px}@media (prefers-color-scheme:dark){input[type=range]{accent-color:var(--accent)}}
-#heat1,#heat1~.legend{max-width:520px}#heat1{display:block}
-@media (prefers-color-scheme:dark){.btn{background:#2c56a0}.btn:hover{background:#3a68bd}.steps b{background:#2c56a0}}
-@media (max-width:620px){.wrap{padding:12px 12px 32px}header.hero{padding:18px 18px}.hero h1{font-size:1.35rem}.hero p{font-size:.9rem}
-  nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-bottom:0}
-  nav.tabs button{border:1px solid var(--line);border-radius:10px;padding:9px 4px;font-size:.84rem;background:var(--panel);line-height:1.2}
-  nav.tabs button.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}.steps div{padding:8px 10px}}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.examples img:hover{border-color:var(--accent)}
+:root{
+  --paper:#f1f2ef; --panel:#ffffff; --ink:#1b232b; --muted:#56626c; --line:#d5d9d5; --line2:#e7e9e6;
+  --stage:#24292d; --stage2:#2d3337; --stage-ink:#e9ecee;
+  --action:#2347c5; --action-hover:#1b3aa6; --action-soft:#e8edfb; --on-action:#fff;
+  --ok:#12704f; --ok-soft:#e2f1ea; --review:#9a5300; --review-soft:#fbecd6; --none:#55606a;
+  --font:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --display:'Barlow Semi Condensed','Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r-stage:16px; --r:10px; --shadow:0 1px 2px rgba(27,35,43,.06),0 8px 24px -12px rgba(27,35,43,.18);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#141719; --panel:#1b1f22; --ink:#e6e9eb; --muted:#9ba6ae; --line:#30373c; --line2:#262c30;
+  --stage:#0f1214; --stage2:#1a1e21; --stage-ink:#e6e9eb;
+  --action:#7d9bff; --action-hover:#9bb2ff; --action-soft:#1e2742; --on-action:#0d1530;
+  --ok:#4cc59a; --ok-soft:#14302a; --review:#f0a443; --review-soft:#3a2a12; --none:#a3adb5;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;letter-spacing:.005em}
+p{margin:0 0 .8em}
+a{color:var(--action)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .in{max-width:1280px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit}
+.brand svg{flex:none}
+.brand b{font:600 1.22rem/1.1 var(--display);display:block;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:.8rem;white-space:nowrap}
+nav.tabs{display:flex;gap:4px;height:100%}
+nav.tabs button{white-space:nowrap;background:none;border:0;padding:0 12px;height:100%;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-current=page]{color:var(--ink);border-bottom-color:var(--action)}
+.netbtn{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;cursor:pointer;max-width:330px}
+.netbtn:hover{border-color:var(--muted)}
+.netbtn .lbl{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;min-width:0}
+.netbtn .lbl small{color:var(--muted);font-size:.74rem}
+.netbtn .lbl span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+
+/* layout */
+main{max-width:1280px;margin:0 auto;padding:24px 24px 48px}
+.view{display:none}.view.on{display:block}
+.bench{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);gap:32px;align-items:start}
+.col{min-width:0}
+
+/* the stage */
+.stage{position:relative;background:var(--stage);border-radius:var(--r-stage);overflow:hidden;color:var(--stage-ink);
+  min-height:420px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.stage.grid-bg{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:28px 28px}
+.stage.over{box-shadow:inset 0 0 0 3px var(--action)}
+.empty{text-align:center;padding:40px 28px;max-width:420px}
+.empty svg{opacity:.85;margin-bottom:14px}
+.empty h2{font-size:1.6rem;color:#fff;margin-bottom:6px}
+.empty p{color:#b9c1c7;margin-bottom:22px}
+.pick{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r);border:1px solid transparent;
+  background:var(--action);color:var(--on-action);font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--action-hover)}
+.btn.light{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
+.btn.light:hover{background:rgba(255,255,255,.18)}
+.btn.quiet{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.btn.quiet:hover{border-color:var(--muted)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:.86rem;color:#9aa4ab;margin-top:14px}
+.camonly{display:none}
+@media (pointer:coarse){.camonly{display:inline-flex}}
+
+.frame{position:relative;width:100%;line-height:0;touch-action:pan-y}
+.frame canvas{display:block;width:100%;height:auto}
+.frame .heat{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--split,50%))}
+.frame .handle{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.frame .handle::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13 11l-6 6 6 6M21 11l6 6-6 6' stroke='%2324292d' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.frame input.wipe{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.frame input.wipe:focus-visible+.handle{box-shadow:0 0 0 3px var(--action)}
+.tagl,.tagr{position:absolute;top:12px;padding:4px 10px;border-radius:999px;background:rgba(15,18,20,.72);color:#fff;font-size:.8rem;font-weight:500;pointer-events:none;line-height:1.4}
+.tagl{left:12px}.tagr{right:12px}
+.busy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(20,24,27,.62);color:#fff;font-weight:500;text-align:center;padding:24px;line-height:1.4}
+.busy .track{width:min(320px,80%);height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.busy .track span{display:block;height:100%;width:0;background:#fff;transition:width .2s}
+.under{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.under .muted{font-size:.9rem}
+.muted{color:var(--muted)}
+.examples{margin-top:22px}
+.examples h3{font:500 .95rem/1.3 var(--font);color:var(--muted);margin-bottom:10px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.strip button{flex:none;padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;line-height:0}
+.strip button:hover{border-color:var(--action)}
+.strip img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
+
+/* the answer */
+.answer{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-stage);padding:24px 26px;box-shadow:var(--shadow)}
+.intro h2{font-size:1.45rem;margin-bottom:14px}
+.seq{list-style:none;margin:0 0 18px;padding:0;counter-reset:s}
+.seq li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;margin-bottom:12px}
+.seq li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--action-soft);color:var(--action);font-weight:600;font-size:.88rem;display:flex;align-items:center;justify-content:center}
+.fine{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line2);padding-top:14px;margin-top:6px}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem}
+.state i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.state.ok{color:var(--ok)}.state.ok i{background:var(--ok)}
+.state.review{color:var(--review)}.state.review i{background:var(--review)}
+.state.none{color:var(--none)}.state.none i{background:var(--none)}
+.verdict{font:600 clamp(2.3rem,5vw,3.2rem)/1.02 var(--display);margin:6px 0 16px;letter-spacing:-.005em}
+.meter{margin:0 0 6px}
+.meter .track{position:relative;height:12px;border-radius:6px;background:var(--line2)}
+.meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.meter .tick{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);border-radius:1px}
+.meter .cap{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-top:8px;gap:12px}
+.meter .cap b{color:var(--ink);font-weight:600}
+.next{border-left:4px solid var(--line);padding:2px 0 2px 14px;margin:18px 0}
+.next.ok{border-color:var(--ok)}.next.review{border-color:var(--review)}.next.none{border-color:var(--none)}
+.next b{display:block;margin-bottom:2px}
+.sub{font:600 1.02rem/1.3 var(--display);margin:22px 0 10px;color:var(--ink)}
+.alt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:.95rem;margin-bottom:8px}
+.alt .t{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}
+.alt .t span{display:block;height:100%;border-radius:3px}
+.note{font-size:.92rem;background:var(--review-soft);border-radius:8px;padding:10px 12px;margin:10px 0}
+.votes{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}
+.vote{background:none;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:left;cursor:pointer;line-height:1.25}
+.vote:hover{border-color:var(--muted)}
+.vote[aria-pressed=true]{border-color:var(--action);box-shadow:0 0 0 1px var(--action)}
+.vote canvas{width:100%;aspect-ratio:1;border-radius:6px;display:block;margin-bottom:6px;background:var(--stage)}
+.vote b{display:block;font-size:.8rem;font-weight:600;overflow-wrap:anywhere}
+.vote span{font-size:.78rem;color:var(--muted)}
+.vote.other span{color:var(--review)}
+details.more{margin-top:18px;border-top:1px solid var(--line2);padding-top:12px}
+details.more summary{cursor:pointer;color:var(--muted);font-weight:500}
+details.more[open] summary{margin-bottom:10px}
+input[type=range].ctl{width:100%;accent-color:var(--action)}
+.lab{display:block;font-size:.9rem;color:var(--muted);margin:10px 0 4px}
+.guide-mini{font-size:.93rem}
+.guide-mini dt{font-weight:600;margin-top:6px}.guide-mini dd{margin:0 0 4px;color:var(--muted)}
+
+/* scan */
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88rem;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sw.dash{background:transparent;border:2px dashed #d58b1a}
+.count{display:flex;align-items:baseline;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line2);gap:12px}
+.count b{font:600 1.5rem/1 var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.88rem}
+.crops{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:8px}
+.crops figure{margin:0}.crops canvas{width:100%;border-radius:8px;display:block}
+.crops figcaption{font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.3}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;font-size:.9rem}
+table.t th,table.t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+table.t th{font-weight:600;color:var(--muted);font-size:.84rem;border-bottom-color:var(--line)}
+table.t tr.mine td{background:var(--action-soft)}
+
+/* report */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.form label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:4px}
+.form input,.form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel);min-height:44px}
+.form .wide{grid-column:1/-1}
+.drop{border:2px dashed var(--line);border-radius:var(--r-stage);padding:26px;text-align:center;background:var(--panel);cursor:pointer;margin-top:18px}
+.drop.over{border-color:var(--action);background:var(--action-soft)}
+.drop b{display:block;font:600 1.15rem/1.3 var(--display);margin-bottom:4px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.files img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 18px}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpis b{display:block;font:600 1.7rem/1.1 var(--display)}
+.kpis span{font-size:.84rem;color:var(--muted)}
+.rowbtn{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.thumbs figure{margin:0}.thumbs img{width:100%;border-radius:8px;display:block}
+.thumbs figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+.prio{font-weight:600}.prio.A{color:var(--ok)}.prio.B{color:var(--review)}.prio.C{color:var(--none)}
+.status{min-height:1.5em;color:var(--muted);font-size:.92rem;margin-top:10px}
+.bar{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;width:0;background:var(--action);transition:width .2s}
+
+/* reading pages */
+.page{max-width:860px}
+.page h1{font-size:2.1rem;margin-bottom:10px}
+.page h2{font-size:1.35rem;margin:30px 0 10px}
+.page p,.page li{max-width:72ch}
+.page .lead{font-size:1.1rem;color:var(--muted)}
+.page ul{padding-left:20px}.page li{margin-bottom:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:baseline}
+
+footer{max-width:1280px;margin:0 auto;padding:22px 24px 40px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
+footer p{max-width:90ch;margin-bottom:6px}
+
+/* network picker */
+dialog{border:0;border-radius:18px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--panel);color:var(--ink);box-shadow:0 24px 60px -12px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(15,18,20,.55)}
+.dlg-h{padding:22px 24px 10px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dlg-h h2{font-size:1.45rem}
+.dlg-h p{color:var(--muted);margin:6px 0 0;font-size:.93rem}
+.x{background:none;border:0;cursor:pointer;width:40px;height:40px;border-radius:50%;flex:none;color:var(--muted)}
+.x:hover{background:var(--line2)}
+.opts{padding:6px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.opt{display:grid;grid-template-columns:22px 1fr auto;gap:4px 14px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);cursor:pointer}
+.opt:hover{border-color:var(--muted)}
+.opt[aria-checked=true]{border-color:var(--action);box-shadow:0 0 0 1px var(--action);background:var(--action-soft)}
+.opt .radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:3px}
+.opt[aria-checked=true] .radio{border:6px solid var(--action)}
+.opt .nm{font-weight:600}
+.opt .role{color:var(--muted);font-size:.9rem;grid-column:2/4}
+.opt .stats{color:var(--muted);font-size:.84rem;grid-column:2/4}
+.opt .size{font-size:.84rem;color:var(--muted);white-space:nowrap;text-align:right}
+.opt .size.saved{color:var(--ok)}
+.dlg-f{padding:0 24px 22px;font-size:.86rem;color:var(--muted)}
+
+/* phone */
+.bottom{display:none}
+nav.tabs .moretop{display:none;align-items:center;gap:6px}
+@media (max-width:1439px){nav.tabs .sec{display:none}nav.tabs .moretop{display:inline-flex}}
+.menu.attop{top:68px;bottom:auto;left:auto;right:max(16px,calc((100vw - 1280px)/2 + 24px));width:270px}
+@media (max-width:980px){.bench{grid-template-columns:1fr;gap:20px}.stage{min-height:340px}}
+@media (max-width:760px){
+  .top .in{height:58px;padding:0 14px;gap:12px}
+  .brand small{display:none}.brand b{font-size:1.1rem}.brand b .long{display:block;font:500 .76rem/1.2 var(--font);color:var(--muted)}
+  nav.tabs{display:none}
+  .netbtn{padding:6px 12px 6px 8px;max-width:52vw}.netbtn .lbl span{max-width:34vw}
+  main{padding:14px 14px 104px}
+  .answer{padding:18px 16px;border-radius:14px}
+  .stage{min-height:300px;border-radius:14px}
+  .empty{padding:28px 18px}.empty h2{font-size:1.35rem}
+  .pick .btn{flex:1 1 100%}
+  .form{grid-template-columns:1fr}
+  .votes{grid-auto-flow:column;grid-auto-columns:96px;grid-template-columns:none;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.vote{scroll-snap-align:start}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  footer{padding-bottom:110px}
+  .bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .bottom button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:.76rem;color:var(--muted);border-radius:10px;cursor:pointer}
+  .bottom button[aria-current=page]{color:var(--action);background:var(--action-soft)}
+  .bottom svg{width:24px;height:24px}
+}
+.menu{position:fixed;left:10px;right:10px;bottom:84px;z-index:31;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -10px rgba(0,0,0,.35);padding:6px}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 14px;border-radius:10px;font-weight:500;cursor:pointer}
+.menu button:hover{background:var(--line2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.top,.bottom,footer{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero"><span class="tag">Research prototype</span><span class="tag">Runs on your device</span>
-    <h1>AI-DAS Bridge Defect Assistant</h1>
-    <p>Screening aid for photos of concrete bridge elements: defect type with calibrated confidence, the image regions behind the answer, and a clear flag when an engineer should review. Your photos are analyzed in this browser and are never uploaded. AI4RISE Lab · Kennesaw State University.</p></header>
-  <div class="disclaimer"><b>Not an inspection.</b> Trained on one public dataset (GYU-DET, concrete beam bridges) and not validated for field use. Use it to sort and review photos — every decision stays with a qualified inspector.</div>
-  <div class="steps"><div><b>1</b>Take or choose a photo</div><div><b>2</b>Press <i>Analyze</i> — it runs on your device</div><div><b>3</b>Green: the network is confident. Amber: a person should check.</div></div>
-  <nav class="tabs" id="tabs">
-    <button data-t="close" class="on">Check one defect</button><button data-t="scan">Scan a whole photo</button><button data-t="report">Inspection report</button>
-    <button data-t="perf">How reliable is it?</button><button data-t="guide">Defect guide</button><button data-t="about">About</button></nav>
+<header class="top"><div class="in">
+  <a class="brand" href="#check" aria-label="AI-DAS Bridge Defect Assistant, home">
+    <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#24292d"/><path d="M8 42h48M14 42V31M50 42V31M10 31c8-12 36-12 44 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="24" r="5" fill="#f98c0a"/></svg>
+    <span><b>AI-DAS <span class="long">Bridge Defect Assistant</span></b><small>AI4RISE Lab, Kennesaw State University</small></span></a>
+  <nav class="tabs" aria-label="Sections">
+    <button data-v="check" aria-current="page">Check an area</button><button data-v="scan">Scan a photo</button><button data-v="report">Make a report</button>
+    <button class="sec" data-v="reliable">How reliable is it?</button><button class="sec" data-v="guide">Defect guide</button><button class="sec" data-v="about">About</button><button class="moretop" id="moretop" aria-expanded="false">More<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></nav>
+  <button class="netbtn" id="netbtn" aria-haspopup="dialog">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5" opacity=".55"/></svg>
+    <span class="lbl"><small>Network</small><span id="netname">…</span></span>
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+</div></header>
 
-  <section class="tab on" id="t-close"><div class="grid">
-    <div><div class="drop" id="drop1"><b>Add a close-up photo</b><span class="muted">one area of concrete, filling most of the photo</span>
-        <div class="pick"><label class="cam">Take a photo<input type="file" id="cam1" accept="image/*" capture="environment" hidden></label><label>Choose a photo<input type="file" id="file1" accept="image/*" hidden></label></div>
-        <span class="hint">or drag a photo here</span></div>
-      <p class="hint" style="margin:10px 0 0">No photo at hand? Try an example from the dataset:</p><div class="examples" id="ex1"></div>
-      <button class="btn" id="go1" disabled>Analyze photo</button><div class="prog"><span id="pg1"></span></div><div class="status" id="st1" aria-live="polite"></div>
-      <details><summary>Advanced</summary><label class="f" for="thr1">Confidence needed to answer without review (0 = the calibrated setting)</label>
-        <input type="range" id="thr1" min="0" max="0.99" step="0.01" value="0"><span class="muted" id="thr1v">calibrated</span></details></div>
-    <div><div class="card" id="card1" aria-live="polite"><span class="muted">The result appears here.</span></div>
-      <p class="muted" style="margin:14px 0 6px" id="camcap">Where the network looked (heat-map)</p><canvas class="view" id="heat1" width="448" height="448"></canvas>
-      <div class="legend"><span>less important</span><i></i><span>most important</span></div></div>
-  </div></section>
+<main>
+<!-- ============ check an area ============ -->
+<section class="view on" id="v-check" aria-labelledby="h-check"><h1 class="sr" id="h-check">Check an area</h1>
+  <div class="bench">
+    <div class="col">
+      <div class="stage grid-bg" id="stage1">
+        <div class="empty" id="empty1">
+          <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="38" height="28" rx="4"/><path d="M5 31l10-9 8 7 6-5 14 11"/><path d="M27 13l-4 7 5 3-3 6" stroke="#f98c0a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2>Add a close-up of one area</h2>
+          <p>Fill most of the photo with the concrete you want checked. The result appears as soon as the photo is in.</p>
+          <div class="pick"><label class="btn camonly" tabindex="0" role="button">Take a photo<input type="file" id="cam1" accept="image/*" capture="environment" hidden></label>
+            <label class="btn light" tabindex="0" role="button">Choose a photo<input type="file" id="file1" accept="image/*" hidden></label></div>
+          <div class="hint">or drop a photo here</div>
+        </div>
+        <div class="frame" id="frame1" hidden>
+          <canvas id="photo1"></canvas><canvas class="heat" id="heat1"></canvas>
+          <input class="wipe" id="wipe1" type="range" min="0" max="100" value="50" aria-label="Slide to compare the photo with the heat-map">
+          <div class="handle"></div><span class="tagl">Photo</span><span class="tagr" id="tagr1">Where it looked</span>
+        </div>
+        <div class="busy" id="busy1" hidden><span id="busymsg1">Working…</span><div class="track"><span id="busybar1"></span></div></div>
+      </div>
+      <div class="under" id="under1" hidden><span class="muted" id="cap1"></span>
+        <label class="btn quiet" tabindex="0" role="button">Use another photo<input type="file" id="file1b" accept="image/*" hidden></label></div>
+      <div class="examples"><h3>No photo at hand? Try one from the GYU-DET dataset</h3><div class="strip" id="ex1"></div></div>
+    </div>
+    <div class="col"><div class="answer" id="ans1" aria-live="polite"></div></div>
+  </div>
+</section>
 
-  <section class="tab" id="t-scan"><div class="grid">
-    <div><div class="drop" id="drop2"><b>Add a photo of a whole bridge element</b><span class="muted">the tool checks it square by square</span>
-        <div class="pick"><label class="cam">Take a photo<input type="file" id="cam2" accept="image/*" capture="environment" hidden></label><label>Choose a photo<input type="file" id="file2" accept="image/*" hidden></label></div>
-        <span class="hint">or drag a photo here</span></div>
-      <p class="hint" style="margin:10px 0 0">Or try an example:</p><div class="examples" id="ex2"></div>
-      <label class="f" for="tile2">Square size: <span id="tile2v">25%</span> of the shorter side (smaller = finer and slower)</label>
-      <input type="range" id="tile2" min="0.1" max="0.5" step="0.05" value="0.25">
-      <button class="btn" id="go2" disabled>Scan photo</button><div class="prog"><span id="pg2"></span></div><div class="status" id="st2" aria-live="polite"></div></div>
-    <div><div class="card" id="card2" aria-live="polite"><span class="muted">The result appears here.</span></div>
-      <canvas class="view" id="view2" width="10" height="10" style="margin-top:14px;display:none"></canvas><div class="legend2" id="leg2"></div></div>
-  </div><div class="thumbs" id="crops2"></div><div class="tscroll" id="table2"></div></section>
+<!-- ============ scan a photo ============ -->
+<section class="view" id="v-scan" aria-labelledby="h-scan"><h1 class="sr" id="h-scan">Scan a photo</h1>
+  <div class="bench">
+    <div class="col">
+      <div class="stage grid-bg" id="stage2">
+        <div class="empty" id="empty2">
+          <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 19h38M5 29h38M17 9v30M30 9v30" opacity=".45"/><rect x="17" y="19" width="13" height="10" stroke="#f98c0a" stroke-width="2.6"/></svg>
+          <h2>Add a photo of a whole element</h2>
+          <p>A girder, a deck soffit, a pier. The tool checks it square by square and marks what it finds.</p>
+          <div class="pick"><label class="btn camonly" tabindex="0" role="button">Take a photo<input type="file" id="cam2" accept="image/*" capture="environment" hidden></label>
+            <label class="btn light" tabindex="0" role="button">Choose a photo<input type="file" id="file2" accept="image/*" hidden></label></div>
+          <div class="hint">or drop a photo here</div>
+        </div>
+        <div class="frame" id="frame2" hidden><canvas id="view2"></canvas></div>
+        <div class="busy" id="busy2" hidden><span id="busymsg2">Working…</span><div class="track"><span id="busybar2"></span></div><button class="btn light" id="stop2">Stop</button></div>
+      </div>
+      <div class="legend" id="leg2" hidden></div>
+      <div class="under" id="under2" hidden><span class="muted" id="cap2"></span>
+        <span class="pick"><button class="btn quiet" id="again2">Scan again</button><label class="btn quiet" tabindex="0" role="button">Use another photo<input type="file" id="file2b" accept="image/*" hidden></label></span></div>
+      <div class="examples"><h3>Or try a photo from the GYU-DET dataset</h3><div class="strip" id="ex2"></div></div>
+    </div>
+    <div class="col"><div class="answer" id="ans2" aria-live="polite"></div></div>
+  </div>
+</section>
 
-  <section class="tab" id="t-report">
-    <p class="muted">Add the photos of one inspection. Each photo is scanned on this device and the photos are sorted so the ones that need attention come first (A: confident findings; B: engineer review only; C: nothing found). Up to <span id="maxp"></span> photos.</p>
-    <div class="stepno">Step 1 · Details (optional — they go on the report)</div>
-    <div class="row4"><div><label class="f">Structure / bridge ID</label><input type="text" id="r_struct"></div><div><label class="f">Element / location</label><input type="text" id="r_elem"></div>
-      <div><label class="f">Inspector</label><input type="text" id="r_insp"></div><div><label class="f">Inspection date</label><input type="date" id="r_date"></div></div>
-    <label class="f">Notes</label><textarea id="r_notes" rows="2"></textarea>
-    <div class="stepno">Step 2 · Photos</div>
-    <div class="drop" id="drop3" style="min-height:120px"><b>Add the inspection photos</b><span class="muted" id="n3">no photos yet</span>
-      <div class="pick"><label>Choose photos<input type="file" id="file3" accept="image/*" multiple hidden></label></div><span class="hint">or drag them here</span></div>
-    <div class="stepno">Step 3 · Create the report</div>
-    <div class="row2"><div><label class="f" for="tile3">Square size: <span id="tile3v">25%</span></label><input type="range" id="tile3" min="0.1" max="0.5" step="0.05" value="0.25"></div><div></div></div>
-    <button class="btn" id="go3" disabled>Create report</button><div class="prog"><span id="pg3"></span></div><div class="status" id="st3" aria-live="polite"></div>
-    <div id="out3" style="margin-top:14px"></div></section>
+<!-- ============ make a report ============ -->
+<section class="view" id="v-report" aria-labelledby="h-report">
+  <div class="bench">
+    <div class="col"><div class="answer">
+      <h1 id="h-report" style="font-size:1.6rem;margin-bottom:6px">Make an inspection report</h1>
+      <p class="muted">Add the photos of one inspection. Each photo is scanned on this device, and the report puts the photos that need attention first. Up to <span id="maxp">40</span> photos.</p>
+      <div class="form">
+        <div><label for="r_struct">Structure or bridge ID</label><input id="r_struct" autocomplete="off"></div>
+        <div><label for="r_elem">Element or location</label><input id="r_elem" autocomplete="off"></div>
+        <div><label for="r_insp">Inspector</label><input id="r_insp" autocomplete="name"></div>
+        <div><label for="r_date">Inspection date</label><input id="r_date" type="date"></div>
+        <div class="wide"><label for="r_notes">Notes</label><textarea id="r_notes" rows="2"></textarea></div>
+      </div>
+      <div class="drop" id="drop3" tabindex="0" role="button" aria-describedby="n3"><b>Add the inspection photos</b><span class="muted" id="n3">Choose or drop several photos at once</span>
+        <input type="file" id="file3" accept="image/*" multiple hidden><div class="files" id="files3"></div></div>
+      <details class="more"><summary>Scan settings</summary>
+        <label class="lab" for="tile3">Square size: <b id="tile3v">25%</b> of the photo's shorter side. Smaller squares find smaller defects but take longer.</label>
+        <input class="ctl" type="range" id="tile3" min="0.1" max="0.5" step="0.05" value="0.25"></details>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="go3" disabled>Create report</button><button class="btn quiet" id="stop3" hidden>Stop</button></div>
+      <div class="bar"><span id="pg3"></span></div><div class="status" id="st3" aria-live="polite"></div>
+    </div></div>
+    <div class="col"><div class="answer" id="out3" aria-live="polite">
+      <h2 style="font-size:1.35rem;margin-bottom:10px">What the report contains</h2>
+      <ul class="muted" style="padding-left:18px;margin:0 0 8px"><li>Your inspection details and the network used.</li><li>Every photo in review order, with the areas it found marked.</li>
+        <li>A table you can open in a spreadsheet.</li></ul>
+      <p class="fine">Priority A: confident findings. B: a person should check some areas. C: nothing found. The report sorts photos; it does not rate condition.</p></div></div>
+  </div>
+</section>
 
-  <section class="tab" id="t-perf"><div class="card prose" id="perf"></div></section>
-  <section class="tab" id="t-guide"><div class="card prose" id="guide"></div></section>
-  <section class="tab" id="t-about"><div class="card prose" id="about"></div></section>
-  <footer id="foot"></footer>
-</div>
+<section class="view page" id="v-reliable"></section>
+<section class="view page" id="v-guide"></section>
+<section class="view page" id="v-about"></section>
+</main>
+
+<footer><p><b>A screening aid, not an inspection.</b> Trained on one public dataset of concrete beam bridges (GYU-DET) and not validated for field use. Every decision stays with a qualified inspector.</p>
+  <p id="foot2"></p></footer>
+
+<nav class="bottom" aria-label="Sections">
+  <button data-v="check" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5" stroke-linecap="round"/></svg>Check</button>
+  <button data-v="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" stroke-width="2.2"/></svg>Scan</button>
+  <button data-v="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke-linejoin="round"/><path d="M10 12h5M10 16h5" stroke-linecap="round"/></svg>Report</button>
+  <button id="morebtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>More</button>
+</nav>
+<div class="menu" id="menu" hidden><button data-v="reliable">How reliable is it?</button><button data-v="guide">Defect guide</button><button data-v="about">About and privacy</button></div>
+
+<dialog id="picker" aria-labelledby="pk-h">
+  <div class="dlg-h"><div><h2 id="pk-h">Choose the network</h2><p>Each network is downloaded once and then saved in this browser. Your photos stay on this device whichever you choose.</p></div>
+    <button class="x" id="pk-x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="opts" id="opts" role="radiogroup" aria-labelledby="pk-h"></div>
+  <p class="dlg-f" id="pk-f"></p>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js"></script>
 <script>
 'use strict';
 const ORT_BASE = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
-const COLOURS = {'Crack':'#2563eb','Spalling':'#dc2626','Honeycomb':'#7c3aed','Hole':'#0891b2','Exposed rebar':'#ea580c','Seepage':'#0d9488','Background':'#64748b'};
+const COLORS = {'Crack':'#2d6cdf','Spalling':'#d2453a','Honeycomb':'#7a4fd0','Hole':'#0e8fa8','Exposed rebar':'#d9731a','Seepage':'#1f9a84','Background':'#6b7680'};
 const GUIDE = {
  'Crack':['A line where the concrete has split.','faint hairline','clearly visible, continuous line','wide open gap, broken edges, or many cracks','Lets water and salts reach the steel; width and growth matter.'],
  'Spalling':['Concrete broken or chipped off the surface (GYU-DET: "breakage").','small, shallow chip','clear patch of missing concrete','large or deep missing area, especially with steel showing','Often caused by corroding steel pushing the cover off.'],
@@ -143,43 +389,66 @@ const GUIDE = {
  'Seepage':['Water coming through the concrete, leaving stains or white deposits.','faint damp mark','clear wet area or white deposits','heavy deposits or rust staining over a large area','Shows a water path that can corrode the steel inside.']};
 const INFERNO = [[0,0,4],[31,12,72],[85,15,109],[136,34,106],[186,54,85],[227,89,51],[249,140,10],[249,201,50],[252,255,164]];
 const MEAN = [0.485,0.456,0.406], STD = [0.229,0.224,0.225];
-let CFG = null, SESSION = null, BG = 6, CLASSES = [];
+const ALL = 'all';
+let CFG = null, CLASSES = [], BG = 6, MODELS = {}, KEYS = [], MODE = null;
+const SESS = {}, LOADP = {}, SPEED = {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct = (v, d = 0) => (v === null || v === undefined || isNaN(v)) ? '—' : (v * 100).toFixed(d) + '%';
+const mb = b => (b / 1e6 < 10 ? (b / 1e6).toFixed(1) : Math.round(b / 1e6)) + ' MB';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const showResult = el => { if (window.innerWidth < 820) el.scrollIntoView({behavior: 'smooth', block: 'start'}); };   // phones: jump to the answer
+const store = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
+const argmax = a => { let b = 0; for (let i = 1; i < a.length; i++) if (a[i] > a[b]) b = i; return b; };
+const order = p => p.map((v, i) => i).sort((a, b) => p[b] - p[a]);
+const nameOf = i => i === BG ? 'No defect' : CLASSES[i];
+const colorOf = i => COLORS[CLASSES[i]] || '#6b7680';
+const showResult = el => { if (window.innerWidth < 980) el.scrollIntoView({behavior: 'smooth', block: 'start'}); };
 
-// ------------------------------------------------------------------ the network
-let LOADING = null;
-const LOAD_LISTENERS = [];
-function LOAD_PROGRESS(f, msg) {
-  for (const [status, bar] of LOAD_LISTENERS) {
-    if (f === null) { status(''); if (bar) bar.style.width = '0%'; continue; }
-    status(msg || `Downloading the network (${(f * CFG.model.size_mb).toFixed(0)} of ${CFG.model.size_mb} MB) — only the first time…`);
-    if (bar) bar.style.width = (f * 100).toFixed(0) + '%';
+// ------------------------------------------------------------------ networks: download once, keep in the browser
+const CACHE = 'ai-das-networks-v1';
+async function fetchBytes(url, onBytes) {
+  let cache = null;
+  try { cache = await caches.open(CACHE); const hit = await cache.match(url); if (hit) { const b = new Uint8Array(await hit.arrayBuffer()); onBytes(b.length); return b; } } catch (e) { cache = null; }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`could not download ${url.split('?')[0]} (error ${res.status})`);
+  const reader = res.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onBytes(value.length); }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+  try { if (cache) await cache.put(url, new Response(out.slice().buffer)); } catch (e) {}
+  return out;
+}
+const fileUrl = f => `${f}?v=${encodeURIComponent(CFG.build || CFG.version)}`;
+async function isSaved(key) {
+  try { const c = await caches.open(CACHE); for (const f of MODELS[key].files) if (!(await c.match(fileUrl(f)))) return false; return true; } catch (e) { return false; }
+}
+function loadNet(key, onProgress) {
+  if (SESS[key]) return Promise.resolve(SESS[key]);
+  if (!LOADP[key]) LOADP[key] = (async () => {
+    const m = MODELS[key]; let got = 0;
+    const parts = await Promise.all(m.files.map(f => fetchBytes(fileUrl(f), n => { got += n; onProgress && onProgress(Math.min(1, got / m.bytes)); })));
+    let buf = parts[0];
+    if (parts.length > 1) { buf = new Uint8Array(parts.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; } }
+    ort.env.wasm.numThreads = 1; if (ORT_BASE) ort.env.wasm.wasmPaths = ORT_BASE;
+    SESS[key] = await ort.InferenceSession.create(buf, {executionProviders: ['wasm'], graphOptimizationLevel: 'all'});
+    return SESS[key];
+  })().catch(e => { delete LOADP[key]; throw e; });
+  return LOADP[key];
+}
+const keysOf = mode => mode === ALL ? KEYS.slice() : [mode];
+async function ensure(mode, say) {               // download / start every network the mode needs, one after the other
+  const keys = keysOf(mode);
+  for (let i = 0; i < keys.length; i++) {
+    const m = MODELS[keys[i]], lead = keys.length > 1 ? `${m.label} (${i + 1} of ${keys.length})` : m.label;
+    if (SESS[keys[i]]) continue;
+    say(`Getting ${lead} ready…`, 0);
+    await loadNet(keys[i], f => say(f < 1 ? `Downloading ${lead}: ${mb(f * m.bytes)} of ${mb(m.bytes)}. Only the first time.` : `Starting ${lead}…`, f));
   }
+  return keys;
 }
-function loadModel(status, bar) {             // downloads the network once (with progress), then keeps it in memory
-  if (SESSION) return Promise.resolve(SESSION);
-  LOAD_LISTENERS.push([status, bar]);
-  if (!LOADING) LOADING = (async () => {
-    ort.env.wasm.numThreads = 1;
-    if (ORT_BASE) ort.env.wasm.wasmPaths = ORT_BASE;
-    const res = await fetch(CFG.model.file);
-    if (!res.ok) throw new Error('could not download the network (' + res.status + ')');
-    const total = +res.headers.get('content-length') || CFG.model.size_mb * 1e6, reader = res.body.getReader(), parts = []; let got = 0;
-    for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; LOAD_PROGRESS(Math.min(1, got / total)); }
-    const buf = new Uint8Array(got); let o = 0; for (const p_ of parts) { buf.set(p_, o); o += p_.length; }
-    LOAD_PROGRESS(1, 'Starting the network…');
-    SESSION = await ort.InferenceSession.create(buf, {executionProviders: ['wasm'], graphOptimizationLevel: 'all'});
-    LOAD_PROGRESS(null);
-    return SESSION;
-  })().catch(e => { LOADING = null; throw e; });
-  return LOADING;
-}
-const tensorCanvas = document.createElement('canvas'); tensorCanvas.width = tensorCanvas.height = 224;
-const tctx = tensorCanvas.getContext('2d', {willReadFrequently: true});
+
+// ------------------------------------------------------------------ analysis
+const tcan = document.createElement('canvas'); tcan.width = tcan.height = 224;
+const tctx = tcan.getContext('2d', {willReadFrequently: true});
 function toTensor(src, sx, sy, sw, sh) {
   tctx.imageSmoothingEnabled = true; tctx.imageSmoothingQuality = 'high';
   tctx.drawImage(src, sx, sy, sw, sh, 0, 0, 224, 224);
@@ -187,32 +456,35 @@ function toTensor(src, sx, sy, sw, sh) {
   for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) x[c * n + i] = (d[4 * i + c] / 255 - MEAN[c]) / STD[c];
   return new ort.Tensor('float32', x, [1, 3, 224, 224]);
 }
-async function predict(src, sx, sy, sw, sh) {
-  const out = await SESSION.run({image: toTensor(src, sx, sy, sw, sh)});
-  const z = Array.from(out.logits.data).map(v => v / CFG.model.temperature), m = Math.max(...z);
-  const e = z.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0);
-  return {p: e.map(v => v / s), cam: out.cam.data, camDims: out.cam.dims};
+function softmaxT(z, T) { const a = Array.from(z, v => v / T), m = Math.max(...a), e = a.map(v => Math.exp(v - m)), s = e.reduce((x, y) => x + y, 0); return e.map(v => v / s); }
+const userThreshold = () => { const v = parseFloat($('thr1') ? $('thr1').value : 0); return v > 0 ? v : null; };
+async function analyze(src, sx, sy, sw, sh, keys, withCam = true) {
+  const x = toTensor(src, sx, sy, sw, sh), per = [];
+  for (const k of keys) {
+    const t0 = performance.now(), out = await SESS[k].run({image: x}), dt = performance.now() - t0;
+    SPEED[k] = SPEED[k] ? 0.7 * SPEED[k] + 0.3 * dt : dt;
+    per.push({key: k, p: softmaxT(out.logits.data, MODELS[k].temperature), cam: withCam ? out.cam.data.slice() : null, dims: out.cam.dims});
+  }
+  const P = new Array(CLASSES.length).fill(0); per.forEach(r => r.p.forEach((v, i) => P[i] += v / per.length));
+  const best = argmax(P), agree = per.filter(r => argmax(r.p) === best).length / per.length;
+  const thr = userThreshold() || (per.length > 1 ? CFG.ensemble.threshold : MODELS[keys[0]].threshold);
+  return {P, best, agree, n: per.length, thr, per, sure: P[best] >= thr && (per.length === 1 || agree >= 0.6)};
 }
-const order = p => p.map((v, i) => i).sort((a, b) => p[b] - p[a]);
+const secondsPerPatch = keys => keys.reduce((a, k) => a + (SPEED[k] || 400), 0) / 1000;
 
-// ------------------------------------------------------------------ images
+// ------------------------------------------------------------------ images and heat-maps
 async function decode(file) {
   try { return await createImageBitmap(file, {imageOrientation: 'from-image'}); }
-  catch (e) { return await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(file); }); }
+  catch (e) { return await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('this file is not a photo the browser can open')); im.src = URL.createObjectURL(file); }); }
 }
-function limited(img, maxSide = 1600) {               // a copy at most maxSide pixels (keeps scans fast and memory low)
-  const w = img.width, h = img.height, k = Math.min(1, maxSide / Math.max(w, h));
-  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c;
-}
-function quality(img) {                                 // dark, over-exposed, blurry or tiny photos lower accuracy
-  const W = 512, H = Math.max(1, Math.round(512 * img.height / Math.max(img.width, 1)));
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d', {willReadFrequently: true});
-  ctx.drawImage(img, 0, 0, W, H); const d = ctx.getImageData(0, 0, W, H).data, g = new Float32Array(W * H);
+function limited(img, maxSide) { const k = Math.min(1, maxSide / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c; }
+function quality(img) {                                     // dark, over-exposed, blurry or tiny photos lower accuracy
+  const W = 512, H = Math.max(1, Math.round(512 * img.height / Math.max(img.width, 1))), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d', {willReadFrequently: true}); ctx.drawImage(img, 0, 0, W, H); const d = ctx.getImageData(0, 0, W, H).data, g = new Float32Array(W * H);
   let sum = 0; for (let i = 0; i < W * H; i++) { g[i] = 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]; sum += g[i]; }
   const mean = sum / (W * H); let s1 = 0, s2 = 0, n = 0;
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x;
-    const l = 4 * g[i] - g[i - W] - g[i + W] - g[i - 1] - g[i + 1]; s1 += l; s2 += l * l; n++; }
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x, l = 4 * g[i] - g[i - W] - g[i + W] - g[i - 1] - g[i + 1]; s1 += l; s2 += l * l; n++; }
   const v = n ? s2 / n - (s1 / n) ** 2 : 0, notes = [];
   if (mean < 50) notes.push('very dark'); if (mean > 215) notes.push('over-exposed'); if (v < 30) notes.push('possibly blurry');
   if (Math.min(img.width, img.height) < 160) notes.push('very small');
@@ -220,153 +492,223 @@ function quality(img) {                                 // dark, over-exposed, b
 }
 function inferno(t) { const x = Math.max(0, Math.min(1, t)) * 8, i = Math.min(7, Math.floor(x)), f = x - i, a = INFERNO[i], b = INFERNO[i + 1];
   return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; }
-function drawHeatmap(canvas, img, cam, dims, cls) {   // Grad-CAM (= CAM for this network) over the photo, like the notebooks
-  const S = 448, h = dims[2], w = dims[3], off = cls * h * w, raw = new Float32Array(h * w);
-  for (let i = 0; i < h * w; i++) raw[i] = Math.max(0, cam[off + i]);
-  const up = new Float32Array(S * S);
-  for (let y = 0; y < S; y++) { const fy = Math.min(Math.max((y + 0.5) * h / S - 0.5, 0), h - 1), y0 = Math.floor(fy), y1 = Math.min(y0 + 1, h - 1), wy = fy - y0;
-    for (let x = 0; x < S; x++) { const fx = Math.min(Math.max((x + 0.5) * w / S - 0.5, 0), w - 1), x0 = Math.floor(fx), x1 = Math.min(x0 + 1, w - 1), wx = fx - x0;
-      up[y * S + x] = (1 - wy) * ((1 - wx) * raw[y0 * w + x0] + wx * raw[y0 * w + x1]) + wy * ((1 - wx) * raw[y1 * w + x0] + wx * raw[y1 * w + x1]); } }
+function heatOver(canvas, img, cam, dims, cls, W, H) {      // Grad-CAM of one class laid over the photo, as in the notebooks
+  const h = dims[2], w = dims[3], off = cls * h * w, up = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) { const fy = Math.min(Math.max((y + 0.5) * h / H - 0.5, 0), h - 1), y0 = Math.floor(fy), y1 = Math.min(y0 + 1, h - 1), wy = fy - y0;
+    for (let x = 0; x < W; x++) { const fx = Math.min(Math.max((x + 0.5) * w / W - 0.5, 0), w - 1), x0 = Math.floor(fx), x1 = Math.min(x0 + 1, w - 1), wx = fx - x0;
+      const v = (1 - wy) * ((1 - wx) * cam[off + y0 * w + x0] + wx * cam[off + y0 * w + x1]) + wy * ((1 - wx) * cam[off + y1 * w + x0] + wx * cam[off + y1 * w + x1]);
+      up[y * W + x] = Math.max(0, v); } }
   let lo = Infinity, hi = -Infinity; for (const v of up) { if (v < lo) lo = v; if (v > hi) hi = v; }
-  canvas.width = canvas.height = S; const ctx = canvas.getContext('2d', {willReadFrequently: true});
-  ctx.drawImage(img, 0, 0, S, S); const im = ctx.getImageData(0, 0, S, S), d = im.data;
-  for (let i = 0; i < S * S; i++) { const t = (up[i] - lo) / (hi - lo + 1e-8), a = 0.55 * t, c = inferno(t);
-    for (let k = 0; k < 3; k++) d[4 * i + k] = (1 - a) * d[4 * i + k] + a * c[k]; }
+  canvas.width = W; canvas.height = H; const ctx = canvas.getContext('2d', {willReadFrequently: true});
+  ctx.drawImage(img, 0, 0, W, H); const im = ctx.getImageData(0, 0, W, H), d = im.data;
+  for (let i = 0; i < W * H; i++) { const t = (up[i] - lo) / (hi - lo + 1e-8), a = 0.55 * t, c = inferno(t);
+    d[4 * i] = (1 - a) * d[4 * i] + a * c[0]; d[4 * i + 1] = (1 - a) * d[4 * i + 1] + a * c[1]; d[4 * i + 2] = (1 - a) * d[4 * i + 2] + a * c[2]; }
   ctx.putImageData(im, 0, 0);
 }
-const bar = (share, col) => `<div class="bar"><span style="width:${Math.max(2, Math.min(100, share * 100)).toFixed(0)}%;background:${col}"></span></div>`;
-const nameOf = i => i === BG ? 'No defect' : CLASSES[i];
+function busy(n, msg, f) { const b = $('busy' + n); if (msg === null) { b.hidden = true; return; } b.hidden = false; $('busymsg' + n).textContent = msg; $('busybar' + n).style.width = ((f || 0) * 100).toFixed(0) + '%'; }
 
-// ------------------------------------------------------------------ close-up check
-let IMG1 = null;
-async function closeUp() {
-  if (!IMG1) { $('card1').innerHTML = '<span class="muted">Choose a photo first.</span>'; return; }
-  $('go1').disabled = true;
+// ------------------------------------------------------------------ check an area
+let IMG1 = null, RES1 = null, HEATKEY1 = null, RUN1 = 0;
+function intro1() {
+  const m = MODE === ALL ? 'all five networks together' : MODELS[MODE].label;
+  $('ans1').innerHTML = `<div class="intro"><h2>What you get</h2><ol class="seq">
+    <li><span><b>The defect type</b> and how sure the network is, against the confidence it needs to answer on its own.</span></li>
+    <li><span><b>Where it looked.</b> Drag across the photo to compare it with the heat-map.</span></li>
+    <li><span><b>What to do next</b>: record it, or have a person check the area.</span></li></ol>
+    <p class="fine">Analyzed on this device with ${esc(m)}. Your photo is never uploaded. A screening aid for a qualified inspector, not an inspection. <a href="#reliable" data-go="reliable">How reliable is it?</a></p></div>`;
+}
+function setSplit(v) { $('frame1').style.setProperty('--split', v + '%'); }
+function drawStage1() {
+  const r = RES1, key = HEATKEY1, run = r.per.find(q => q.key === key) || r.per[0];
+  const W = $('photo1').width, H = $('photo1').height;
+  if (r.best === BG) { $('heat1').hidden = true; $('frame1').querySelector('.handle').hidden = true; $('wipe1').hidden = true; $('tagr1').hidden = true;
+    $('cap1').textContent = 'No heat-map is shown for a "no defect" answer.'; return; }
+  $('heat1').hidden = false; $('frame1').querySelector('.handle').hidden = false; $('wipe1').hidden = false; $('tagr1').hidden = false;
+  heatOver($('heat1'), IMG1, run.cam, run.dims, r.best, W, H);
+  $('tagr1').textContent = r.n > 1 ? `Where ${MODELS[run.key].label} looked` : 'Where it looked';
+  $('cap1').textContent = `Heat-map (Grad-CAM) for "${nameOf(r.best)}". Brighter means it mattered more for the answer. A hint, not proof.`;
+}
+function sweep() {                                    // one short reveal of the heat-map the first time a result appears
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sweep.done) { setSplit(50); $('wipe1').value = 50; return; }
+  sweep.done = true; const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 700), v = 100 - 50 * (1 - Math.pow(1 - k, 3)); setSplit(v); $('wipe1').value = v; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function answer1() {
+  const r = RES1, P = r.P, o = order(P), best = r.best, nm = nameOf(best);
+  const state = r.sure ? (best === BG ? 'none' : 'ok') : 'review';
+  const stateTxt = r.sure ? (best === BG ? 'No defect found' : 'Confident') : 'A person should check this area';
+  const next = !r.sure ? ['Have a person look at this area.', 'Or take a closer, sharper photo and try again.']
+    : best === BG ? ['Nothing found here with confidence.', 'If you can see damage, trust your eyes and record it.']
+    : ['Record it and confirm it on site.', 'The heat-map shows where the network saw it.'];
+  const who = r.n > 1 ? `all ${r.n} networks together` : MODELS[r.per[0].key].label;
+  const fillC = best === BG ? 'var(--none)' : colorOf(best);
+  let html = `<span class="state ${state}"><i></i>${stateTxt}</span><div class="verdict">${esc(nm)}</div>
+    <div class="meter" title="Calibrated: answers given with 80% confidence were right about 80% of the time on validation photos.">
+      <div class="track"><span class="fill" style="width:${(P[best] * 100).toFixed(1)}%;background:${fillC}"></span><span class="tick" style="left:calc(${(r.thr * 100).toFixed(1)}% - 1px)"></span></div>
+      <div class="cap"><span><b>${pct(P[best])} sure</b> (${esc(who)})</span><span>needs ${pct(r.thr)} to answer on its own</span></div></div>`;
+  if (r.n > 1) html += `<p class="muted" style="font-size:.92rem;margin:10px 0 0">${Math.round(r.agree * r.n)} of ${r.n} networks give this answer${r.agree < 0.6 ? ', too few to answer without review' : ''}.</p>`;
+  html += `<div class="next ${state}"><b>${next[0]}</b>${next[1]}</div>`;
+  if (r.n === 1 && KEYS.length > 1) html += `<button class="btn quiet" id="ask5" style="width:100%">Get a second opinion from all ${KEYS.length} networks</button>
+    <p class="muted" style="font-size:.84rem;margin:6px 0 0">${(() => { const left = KEYS.filter(k => !SESS[k]).reduce((a, k) => a + MODELS[k].bytes, 0);
+      return left ? `Downloads up to ${mb(left)} the first time; then they are saved in this browser.` : 'All five are ready on this device.'; })()}</p>`;
+  html += `<h3 class="sub">Other possibilities</h3>` + o.slice(1, 3).map(i => `<div class="alt"><span>${esc(nameOf(i))}</span><span class="muted">${pct(P[i])}</span>
+    <span class="t"><span style="width:${Math.max(1, P[i] * 100).toFixed(0)}%;background:${i === BG ? 'var(--none)' : colorOf(i)}"></span></span></div>`).join('');
+  if (best !== BG && o[1] !== BG && P[o[1]] >= 0.2) html += `<p class="note">${esc(CLASSES[o[1]])} is also likely (${pct(P[o[1]])}). Both may be present${CFG.evidence && CFG.evidence.mixed_share ? `: ${pct(CFG.evidence.mixed_share)} of the defect patches in GYU-DET show two defect types` : ''}.</p>`;
+  const q = quality(IMG1); if (q.length) html += `<p class="note">Photo check: ${esc(q.join(', '))}. Retake the photo if you can, because damaged photos lower accuracy.</p>`;
+  if (r.n > 1 && best !== BG) {
+    html += `<h3 class="sub">Where each network looked</h3><div class="votes" id="votes1">` + r.per.map(q => { const a = argmax(q.p), same = a === best;
+      return `<button class="vote${same ? '' : ' other'}" data-k="${q.key}" aria-pressed="${q.key === HEATKEY1}"><canvas width="112" height="112"></canvas><b>${esc(MODELS[q.key].label)}</b><span>${same ? `Agrees, ${pct(q.p[a])}` : `Says ${esc(nameOf(a).toLowerCase())}, ${pct(q.p[a])}`}</span></button>`; }).join('') +
+      `</div><p class="muted" style="font-size:.86rem;margin-top:8px">Each map shows where that network looked for "${esc(nm.toLowerCase())}". Tap one to show it on the photo. In our study, the most accurate network was not the one that pointed at the defect most often.</p>`;
+  }
+  if (GUIDE[nm]) { const g = GUIDE[nm];
+    html += `<details class="more"><summary>About ${esc(nm.toLowerCase())}</summary><p class="guide-mini">${esc(g[0])} ${esc(g[4])}</p>
+      <dl class="guide-mini"><dt>Low</dt><dd>${esc(g[1])}</dd><dt>Medium</dt><dd>${esc(g[2])}</dd><dt>High</dt><dd>${esc(g[3])}</dd></dl></details>`; }
+  html += `<details class="more"><summary>Advanced setting</summary><label class="lab" for="thr1">Confidence needed to answer on its own: <b id="thr1v">${userThreshold() ? pct(userThreshold()) : 'calibrated setting'}</b></label>
+    <input class="ctl" type="range" id="thr1" min="0" max="0.99" step="0.01" value="${userThreshold() || 0}"><p class="fine" style="border:0;padding:0">0 restores the calibrated setting, at which answers were right about 9 times in 10 on validation photos.</p></details>`;
+  const keepThr = $('thr1') ? $('thr1').value : 0;
+  $('ans1').innerHTML = html; $('thr1').value = keepThr;
+  $('thr1').oninput = () => { const v = parseFloat($('thr1').value); $('thr1v').textContent = v > 0 ? pct(v) : 'calibrated setting'; };
+  $('thr1').onchange = () => runCheck();
+  if ($('ask5')) $('ask5').onclick = () => setMode(ALL);
+  if ($('votes1')) $('votes1').querySelectorAll('.vote').forEach(b => {
+    const q = r.per.find(x => x.key === b.dataset.k); heatOver(b.querySelector('canvas'), IMG1, q.cam, q.dims, best, 112, 112);
+    b.onclick = () => { HEATKEY1 = b.dataset.k; $('votes1').querySelectorAll('.vote').forEach(x => x.setAttribute('aria-pressed', x === b)); drawStage1(); };
+  });
+}
+async function runCheck() {
+  if (!IMG1) return; const run = ++RUN1;
   try {
-    await loadModel(t => $('st1').textContent = t, $('pg1'));
-    $('st1').textContent = 'Analysing…'; await sleep(20);
-    const {p, cam, camDims} = await predict(IMG1, 0, 0, IMG1.width, IMG1.height), o = order(p), best = o[0];
-    const thrUser = parseFloat($('thr1').value), thr = thrUser > 0 ? thrUser : CFG.model.threshold, sure = p[best] >= thr;
-    const notes = [];
-    if (best !== BG && o[1] !== BG && p[o[1]] >= 0.2) notes.push(`Second most likely: <b>${esc(CLASSES[o[1]].toLowerCase())}</b> (${pct(p[o[1]])}). Both may be present` +
-      (CFG.evidence.mixed_share ? ` — ${pct(CFG.evidence.mixed_share)} of the defect patches in GYU-DET show two defect types.` : '.'));
-    const q = quality(IMG1); if (q.length) notes.push(`Photo check: ${q.join(', ')}. Retake the photo if you can — damaged photos lower accuracy.`);
-    const why = sure ? `The answer reached the confidence at which this network was right about 9 times in 10 on validation photos (${pct(thr)}).`
-                     : `Below the ${pct(thr)} confidence needed — a qualified person should look at this area.`;
-    let guide = ''; const nm = nameOf(best);
-    if (GUIDE[nm]) { const g = GUIDE[nm]; guide = `<div class="guide"><b>${esc(nm)}</b> — ${esc(g[0])} ${esc(g[4])}<br><span class="muted">Look for: low — ${esc(g[1])}; medium — ${esc(g[2])}; high — ${esc(g[3])}.</span></div>`; }
-    const next = !sure ? '<b>What to do next:</b> look at this area yourself, or take a closer, sharper photo and try again.'
-      : best === BG ? '<b>What to do next:</b> nothing found here with confidence. If you can see damage, trust your eyes and record it.'
-      : '<b>What to do next:</b> record it and confirm it on site. The heat-map shows where the network saw it.';
-    $('card1').innerHTML = `<span class="badge ${sure ? 'ok' : 'review'}">${sure ? 'Confident' : 'Engineer review'}</span><div class="title">${esc(nm)}</div>
-      <div class="muted" title="How sure the network is. Answers given with 80% confidence were right about 80% of the time in testing.">${pct(p[best])} confidence · ${esc(CFG.model.label)}</div>
-      <div class="next ${sure ? (best === BG ? 'none' : 'ok') : 'review'}">${next}</div><p>${why}</p>` +
-      o.slice(0, 3).map(i => `<div class="line"><span>${esc(nameOf(i))}</span><span>${pct(p[i])}</span></div>` + bar(p[i], COLOURS[CLASSES[i]] || '#64748b')).join('') +
-      notes.map(s => `<p class="note">${s}</p>`).join('') + guide;
-    if (best === BG) { const c = $('heat1').getContext('2d'); $('heat1').width = $('heat1').height = 448; c.drawImage(IMG1, 0, 0, 448, 448);
-      $('camcap').textContent = 'No heat-map is shown for a "no defect" answer.'; }
-    else { drawHeatmap($('heat1'), IMG1, cam, camDims, best); $('camcap').textContent = `Where the network looked for "${nm}" (heat-map, Grad-CAM)`; }
-    $('go1').textContent = 'Analyze again'; showResult($('card1'));
-    $('st1').textContent = '';
-  } catch (e) { $('st1').textContent = 'Something went wrong: ' + e.message; console.error(e); }
-  $('go1').disabled = false;
+    const keys = await ensure(MODE, (msg, f) => busy(1, msg, f));
+    busy(1, keys.length > 1 ? 'Asking all five networks…' : 'Analyzing…', 1); await sleep(20);
+    const r = await analyze(IMG1, 0, 0, IMG1.width, IMG1.height, keys);
+    if (run !== RUN1) return;
+    RES1 = r; const hk = CFG.roles && CFG.roles.heatmap; HEATKEY1 = keys.includes(hk) ? hk : keys[0];
+    busy(1, null); drawStage1(); answer1(); sweep(); $('under1').hidden = false; showResult($('ans1'));
+  } catch (e) { busy(1, null); $('ans1').innerHTML = `<span class="state review"><i></i>Could not analyze the photo</span><p style="margin-top:10px">${esc(e.message)}. Check the connection and try again.</p>`; console.error(e); }
+}
+async function useFile1(f) {
+  try { IMG1 = limited(await decode(f), 1024); } catch (e) { $('ans1').innerHTML = `<span class="state review"><i></i>Could not open that file</span><p>${esc(e.message)}.</p>`; return; }
+  const k = Math.min(1, 900 / Math.max(IMG1.width, IMG1.height)), W = Math.round(IMG1.width * k), H = Math.round(IMG1.height * k);
+  const pc = $('photo1'); pc.width = W; pc.height = H; pc.getContext('2d').drawImage(IMG1, 0, 0, W, H); const hc = $('heat1'); hc.width = W; hc.height = H; hc.getContext('2d', {willReadFrequently: true}).drawImage(IMG1, 0, 0, W, H);
+  $('empty1').hidden = true; $('frame1').hidden = false; $('stage1').classList.remove('grid-bg'); setSplit(100); $('heat1').hidden = true; $('frame1').querySelector('.handle').hidden = true; $('wipe1').hidden = true; $('tagr1').hidden = true;
+  $('cap1').textContent = f.name || ''; runCheck();
 }
 
-// ------------------------------------------------------------------ whole-photo scan
+// ------------------------------------------------------------------ scan a photo
 function iou(a, b) { const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])), iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1])), inter = ix * iy;
   return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter + 1e-9); }
-async function scanCore(img, tileShare, onProgress) {
+async function scanCore(img, tileShare, keys, onProgress, stopped) {
   const W = img.width, H = img.height, side = Math.max(64, Math.floor(Math.min(W, H) * tileShare)), step = Math.max(32, Math.floor(side / 2)), boxes = [];
   for (let y = 0; y <= Math.max(0, H - side); y += step) for (let x = 0; x <= Math.max(0, W - side); x += step) boxes.push([x, y, x + side, y + side]);
-  const cand = [], thr = CFG.model.threshold;
-  for (let k = 0; k < Math.min(boxes.length, 600); k++) {
-    const b = boxes[k], {p} = await predict(img, b[0], b[1], side, side), o = order(p); let c = o[0]; const sure = p[c] >= thr;
-    if (c === BG) { if (sure) { if (k % 8 === 0) onProgress((k + 1) / boxes.length); continue; } c = o[1]; if (p[c] < 0.25) continue; }
-    cand.push({box: b, finding: CLASSES[c], confidence: p[c], status: sure ? 'confident' : 'engineer review'});
-    if (k % 4 === 0) { onProgress((k + 1) / boxes.length); await sleep(0); }
+  const n = Math.min(boxes.length, 600), cand = [];
+  for (let k = 0; k < n; k++) {
+    if (stopped()) break;
+    const b = boxes[k], r = await analyze(img, b[0], b[1], side, side, keys, false);
+    let c = r.best, status = r.sure ? 'confident' : 'engineer review';
+    if (c === BG) { if (r.sure) { if (k % 3 === 0) { onProgress(k + 1, n); await sleep(0); } continue; } c = order(r.P)[1]; status = 'engineer review'; if (r.P[c] < 0.25) continue; }
+    cand.push({box: b, finding: CLASSES[c], confidence: r.P[c], status});
+    if (k % 3 === 0) { onProgress(k + 1, n); await sleep(0); }
   }
   cand.sort((a, b) => (a.status !== 'confident') - (b.status !== 'confident') || b.confidence - a.confidence);
   let kept = [];
   for (const r of cand) { const conf = r.status === 'confident';
     if (kept.every(k => iou(r.box, k.box) < 0.1 || (conf && k.status === 'confident' && k.finding !== r.finding))) kept.push(r); }
-  const review = kept.filter(r => r.status !== 'confident').sort((a, b) => b.confidence - a.confidence).slice(CFG.max_review_squares || 12);
-  kept = kept.filter(r => !review.includes(r));
-  onProgress(1); return {kept, n: Math.min(boxes.length, 600), side};
+  const extra = kept.filter(r => r.status !== 'confident').sort((a, b) => b.confidence - a.confidence).slice(CFG.max_review_squares || 12);
+  kept = kept.filter(r => !extra.includes(r)); onProgress(n, n);
+  return {kept, n, side};
 }
 function drawFindings(canvas, img, kept, maxW = 1600) {
   const k = Math.min(1, maxW / Math.max(img.width, img.height)); canvas.width = Math.round(img.width * k); canvas.height = Math.round(img.height * k);
   const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, canvas.width, canvas.height); ctx.save(); ctx.scale(k, k);
-  const lw = Math.max(2, Math.min(img.width, img.height) / 220), fs = Math.max(12, Math.min(img.width, img.height) / 45);
+  const lw = Math.max(2, Math.min(img.width, img.height) / 220), fs = Math.max(13, Math.min(img.width, img.height) / 42);
   for (const r of [...kept].sort((a, b) => (a.status === 'confident') - (b.status === 'confident'))) {
-    const [x0, y0, x1, y1] = r.box, col = COLOURS[r.finding] || '#64748b';
+    const [x0, y0, x1, y1] = r.box, col = COLORS[r.finding] || '#6b7680';
     if (r.status === 'confident') {
-      ctx.fillStyle = col + '2e'; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash([]); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
-      ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`; const tag = `${r.finding} ${pct(r.confidence)}`, tw = ctx.measureText(tag).width;
-      ctx.fillStyle = col; ctx.fillRect(x0, y0, tw + 10, fs + 8); ctx.fillStyle = '#fff'; ctx.textBaseline = 'top'; ctx.fillText(tag, x0 + 5, y0 + 4);
-    } else { ctx.strokeStyle = '#d97706'; ctx.lineWidth = lw; ctx.setLineDash([lw * 5, lw * 4]); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); }
+      ctx.fillStyle = col + '33'; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.strokeStyle = col; ctx.lineWidth = lw * 1.3; ctx.setLineDash([]); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      ctx.font = `600 ${fs}px Barlow, system-ui, sans-serif`; const tag = `${r.finding} ${pct(r.confidence)}`, tw = ctx.measureText(tag).width;
+      ctx.fillStyle = col; ctx.fillRect(x0, y0, tw + 12, fs + 10); ctx.fillStyle = '#fff'; ctx.textBaseline = 'top'; ctx.fillText(tag, x0 + 6, y0 + 5);
+    } else { ctx.strokeStyle = '#e39a2d'; ctx.lineWidth = lw; ctx.setLineDash([lw * 5, lw * 4]); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); }
   }
   ctx.restore();
 }
-function summaryCard(kept, n, side, q) {
-  const conf = kept.filter(r => r.status === 'confident'), rev = kept.filter(r => r.status !== 'confident'), counts = {};
-  conf.forEach(r => counts[r.finding] = (counts[r.finding] || 0) + 1);
-  const chips = Object.entries(counts).map(([k, v]) => `<span class="chip"><span class="dot" style="background:${COLOURS[k]}"></span>${esc(k)} · ${v}</span>`).join('')
-    || '<span class="muted">No defect found with confidence.</span>';
-  const badge = conf.length ? '<span class="badge ok">Defects found</span>' : rev.length ? '<span class="badge review">Engineer review</span>' : '<span class="badge none">Nothing found</span>';
-  return `${badge}<div class="line"><b>Confident findings</b><span>${conf.length}</span></div><div>${chips}</div>
-    <div class="line"><b>Areas for engineer review</b><span>${rev.length}</span></div>` + (q.length ? `<p class="note">Photo check: ${q.join(', ')}.</p>` : '') +
-    `<p class="muted">${n} squares of ${side} px checked · ${esc(CFG.model.label)}. Filled squares: confident findings; dashed amber: engineer review. A square shows the area, not the outline of the defect.</p>`;
+let IMG2 = null, STOP2 = false, RUN2 = 0, TILE2 = 0.25;
+function intro2() {
+  const keys = keysOf(MODE), est = Math.round(secondsPerPatch(keys) * 63);
+  $('ans2').innerHTML = `<div class="intro"><h2>What you get</h2><ol class="seq">
+    <li><span><b>Filled squares</b> where a network found a defect with confidence, colored by type.</span></li>
+    <li><span><b>Dashed squares</b> where it was not sure. A person should check those.</span></li>
+    <li><span><b>A close-up of each finding</b> to confirm by eye.</span></li></ol>
+    <p class="fine">A square marks an area, not the outline of a defect. With ${esc(MODE === ALL ? 'all five networks' : MODELS[MODE].label)} a typical photo takes about ${est < 90 ? est + ' seconds' : Math.round(est / 60) + ' minutes'} on this device${MODE === ALL ? '. One network is much faster.' : '.'}</p>
+    <details class="more"><summary>Scan settings</summary><label class="lab" for="tile2">Square size: <b id="tile2v">${pct(TILE2)}</b> of the photo's shorter side. Smaller squares find smaller defects but take longer.</label>
+      <input class="ctl" type="range" id="tile2" min="0.1" max="0.5" step="0.05" value="${TILE2}"></details></div>`;
+  $('tile2').oninput = () => { TILE2 = parseFloat($('tile2').value); $('tile2v').textContent = pct(TILE2); };
 }
-let IMG2 = null;
-async function scan() {
-  if (!IMG2) { $('card2').innerHTML = '<span class="muted">Choose a photo first.</span>'; return; }
-  $('go2').disabled = true;
+async function runScan() {
+  if (!IMG2) return; const run = ++RUN2; STOP2 = false;
   try {
-    await loadModel(t => $('st2').textContent = t, $('pg2')); $('st2').textContent = 'Scanning… (this takes a few seconds)';
-    const {kept, n, side} = await scanCore(IMG2, parseFloat($('tile2').value), f => $('pg2').style.width = (f * 100).toFixed(0) + '%');
-    $('card2').innerHTML = summaryCard(kept, n, side, quality(IMG2)); drawFindings($('view2'), IMG2, kept); $('view2').style.display = 'block'; showResult($('card2'));
-    const types = [...new Set(kept.filter(r => r.status === 'confident').map(r => r.finding))];
-    $('leg2').innerHTML = types.map(t => `<span><span class="dot" style="background:${COLOURS[t]}"></span>${esc(t)}</span>`).join('') +
-      '<span><span class="dot" style="background:transparent;border:2px dashed #d97706"></span>engineer review</span>';
-    $('crops2').innerHTML = '';
-    for (const r of kept.filter(r => r.status === 'confident').slice(0, 8)) {
-      const c = document.createElement('canvas'), s = r.box[2] - r.box[0]; c.width = c.height = 224; c.getContext('2d').drawImage(IMG2, r.box[0], r.box[1], s, s, 0, 0, 224, 224);
-      const f = document.createElement('figure'); f.appendChild(c); const cap = document.createElement('figcaption'); cap.textContent = `${r.finding} · ${pct(r.confidence)}`; f.appendChild(cap); $('crops2').appendChild(f); }
-    $('table2').innerHTML = kept.length ? '<table class="t"><tr><th>Finding</th><th>Status</th><th>Confidence</th><th>x</th><th>y</th><th>Size</th></tr>' +
-      kept.map(r => `<tr><td>${esc(r.finding)}</td><td>${esc(r.status)}</td><td>${pct(r.confidence)}</td><td>${r.box[0]}</td><td>${r.box[1]}</td><td>${r.box[2] - r.box[0]}</td></tr>`).join('') + '</table>' : '';
-    $('st2').textContent = '';
-  } catch (e) { $('st2').textContent = 'Something went wrong: ' + e.message; console.error(e); }
-  $('go2').disabled = false;
+    const keys = await ensure(MODE, (msg, f) => busy(2, msg, f)); const t0 = performance.now();
+    const {kept, n, side} = await scanCore(IMG2, TILE2, keys, (k, N) => {
+      const left = (performance.now() - t0) / k * (N - k) / 1000;
+      busy(2, `Checking square ${k} of ${N}${k > 4 && left > 3 ? `, about ${left < 90 ? Math.round(left) + ' s' : Math.round(left / 60) + ' min'} left` : ''}`, k / N); }, () => STOP2 || run !== RUN2);
+    if (run !== RUN2) return;
+    busy(2, null); drawFindings($('view2'), IMG2, kept);
+    const conf = kept.filter(r => r.status === 'confident'), rev = kept.filter(r => r.status !== 'confident'), counts = {};
+    conf.forEach(r => counts[r.finding] = (counts[r.finding] || 0) + 1);
+    const types = Object.keys(counts);
+    $('leg2').hidden = false; $('leg2').innerHTML = types.map(t => `<span><i class="sw" style="background:${COLORS[t]}"></i>${esc(t)}</span>`).join('') + '<span><i class="sw dash"></i>A person should check</span>';
+    const state = conf.length ? 'ok' : rev.length ? 'review' : 'none', stateTxt = conf.length ? 'Defects found' : rev.length ? 'A person should check some areas' : 'Nothing found';
+    const q = quality(IMG2);
+    let html = `<span class="state ${state}"><i></i>${stateTxt}${STOP2 ? ' (scan stopped early)' : ''}</span>
+      <div class="count"><span>Confident findings</span><b>${conf.length}</b></div>` +
+      (types.length ? `<div class="chips">${types.map(t => `<span class="chip"><i class="sw" style="background:${COLORS[t]}"></i>${esc(t)}: ${counts[t]}</span>`).join('')}</div>` : '') +
+      `<div class="count"><span>Areas a person should check</span><b>${rev.length}</b></div>`;
+    if (q.length) html += `<p class="note">Photo check: ${esc(q.join(', '))}.</p>`;
+    if (conf.length) html += `<h3 class="sub">Findings, closest look</h3><div class="crops" id="crops2"></div>`;
+    html += `<p class="fine" style="margin-top:16px">${n} squares of ${side} pixels checked with ${esc(keys.length > 1 ? 'all five networks' : MODELS[keys[0]].label)}.</p>`;
+    if (kept.length) html += `<details class="more"><summary>Every marked square</summary><div class="tscroll"><table class="t"><tr><th>Finding</th><th>Status</th><th>Confidence</th><th>x</th><th>y</th><th>Size</th></tr>` +
+      kept.map(r => `<tr><td>${esc(r.finding)}</td><td>${esc(r.status)}</td><td>${pct(r.confidence)}</td><td>${r.box[0]}</td><td>${r.box[1]}</td><td>${r.box[2] - r.box[0]}</td></tr>`).join('') + '</table></div></details>';
+    $('ans2').innerHTML = html;
+    for (const r of conf.slice(0, 9)) { const f = document.createElement('figure'), c = document.createElement('canvas'), s = r.box[2] - r.box[0]; c.width = c.height = 192;
+      c.getContext('2d').drawImage(IMG2, r.box[0], r.box[1], s, s, 0, 0, 192, 192); c.style.outline = `3px solid ${COLORS[r.finding]}`; c.style.outlineOffset = '-3px';
+      const cap = document.createElement('figcaption'); cap.textContent = `${r.finding}, ${pct(r.confidence)}`; f.append(c, cap); $('crops2').appendChild(f); }
+    $('under2').hidden = false; $('cap2').textContent = ''; showResult($('ans2'));
+  } catch (e) { busy(2, null); $('ans2').innerHTML = `<span class="state review"><i></i>Could not scan the photo</span><p style="margin-top:10px">${esc(e.message)}. Check the connection and try again.</p>`; console.error(e); }
+}
+async function useFile2(f) {
+  try { IMG2 = limited(await decode(f), 1600); } catch (e) { $('ans2').innerHTML = `<span class="state review"><i></i>Could not open that file</span><p>${esc(e.message)}.</p>`; return; }
+  const c = $('view2'); const k = Math.min(1, 1600 / Math.max(IMG2.width, IMG2.height)); c.width = Math.round(IMG2.width * k); c.height = Math.round(IMG2.height * k); c.getContext('2d').drawImage(IMG2, 0, 0, c.width, c.height);
+  $('empty2').hidden = true; $('frame2').hidden = false; $('stage2').classList.remove('grid-bg'); $('leg2').hidden = true; runScan();
 }
 
-// ------------------------------------------------------------------ inspection report
-const REPORT_CSS = `body{font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;color:#0f172a;margin:32px;line-height:1.45}h1{font-size:22px;margin:0}
-h2{font-size:16px;margin:26px 0 8px;border-bottom:2px solid #e2e8f0;padding-bottom:4px}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0f1f3d;padding-bottom:10px}
-.small{font-size:12px;color:#475569}table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border:1px solid #cbd5e1;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f1f5f9}
-.kpis{display:flex;gap:12px;margin:10px 0}.kpi{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px}.kpi b{font-size:20px;display:block}
-.note{border-left:4px solid #d97706;background:#fffbeb;padding:8px 12px;font-size:12.5px;margin:10px 0}.photo{page-break-inside:avoid;margin:18px 0;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
-.photo img{max-width:100%;border-radius:4px}.pA{color:#166534;font-weight:700}.pB{color:#92400e;font-weight:700}.pC{color:#475569;font-weight:700}@media print{body{margin:12mm}.photo{break-inside:avoid}}`;
-const PRIORITY = {A: 'A — confident finding(s)', B: 'B — engineer review only', C: 'C — nothing found'};
-let FILES3 = [], LAST_REPORT = null;
+// ------------------------------------------------------------------ make a report
+const REPORT_CSS = `body{font-family:Barlow,'Segoe UI',Helvetica,Arial,sans-serif;color:#1b232b;margin:32px;line-height:1.45}h1{font-size:24px;margin:0}
+h2{font-size:17px;margin:26px 0 8px;border-bottom:2px solid #e7e9e6;padding-bottom:4px}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #24292d;padding-bottom:10px}
+.small{font-size:12px;color:#56626c}table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border:1px solid #d5d9d5;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f1f2ef}
+.kpis{display:flex;gap:12px;margin:10px 0}.kpi{flex:1;border:1px solid #d5d9d5;border-radius:8px;padding:10px}.kpi b{font-size:22px;display:block}
+.note{border-left:4px solid #9a5300;background:#fbecd6;padding:8px 12px;font-size:12.5px;margin:10px 0}.photo{page-break-inside:avoid;margin:18px 0;border:1px solid #e7e9e6;border-radius:8px;padding:12px}
+.photo img{max-width:100%;border-radius:4px}.pA{color:#12704f;font-weight:700}.pB{color:#9a5300;font-weight:700}.pC{color:#55606a;font-weight:700}@media print{body{margin:12mm}.photo{break-inside:avoid}}`;
+const PRIORITY = {A: 'A: confident finding(s)', B: 'B: a person should check', C: 'C: nothing found'};
+let FILES3 = [], LAST = null, STOP3 = false, TILE3 = 0.25;
 async function makeReport() {
   if (!FILES3.length) { $('st3').textContent = 'Add the inspection photos first.'; return; }
-  $('go3').disabled = true; const files = FILES3.slice(0, CFG.max_photos || 40), rows = [], sections = [], tile = parseFloat($('tile3').value);
+  $('go3').disabled = true; $('stop3').hidden = false; STOP3 = false;
+  const files = FILES3.slice(0, CFG.max_photos || 40), rows = [], sections = [], tile = TILE3;
   try {
-    await loadModel(t => $('st3').textContent = t, $('pg3'));
-    for (let i = 0; i < files.length; i++) {
+    const keys = await ensure(MODE, (msg, f) => { $('st3').textContent = msg; $('pg3').style.width = (f * 100) + '%'; });
+    for (let i = 0; i < files.length && !STOP3; i++) {
       $('st3').textContent = `Photo ${i + 1} of ${files.length}: ${files[i].name}`;
-      let img; try { img = limited(await decode(files[i])); } catch (e) { rows.push({photo: files[i].name, priority: '—', confident: 0, review: 0, findings: 'could not open', highest: '—', check: ''}); continue; }
-      const {kept} = await scanCore(img, tile, f => $('pg3').style.width = (((i + f) / files.length) * 100).toFixed(0) + '%');
+      let img; try { img = limited(await decode(files[i]), 1600); } catch (e) { rows.push({photo: files[i].name, priority: '—', confident: 0, review: 0, findings: 'could not open', highest: '—', check: ''}); continue; }
+      const {kept} = await scanCore(img, tile, keys, (k, N) => $('pg3').style.width = (((i + k / N) / files.length) * 100).toFixed(1) + '%', () => STOP3);
       const conf = kept.filter(r => r.status === 'confident'), rev = kept.filter(r => r.status !== 'confident'), cnt = {};
       conf.forEach(r => cnt[r.finding] = (cnt[r.finding] || 0) + 1);
-      const pr = conf.length ? 'A' : rev.length ? 'B' : 'C', q = quality(img);
-      const c = document.createElement('canvas'); drawFindings(c, img, kept, 900); const url = c.toDataURL('image/jpeg', 0.82);
-      rows.push({photo: files[i].name, priority: pr, confident: conf.length, review: rev.length,
-        findings: Object.entries(cnt).map(([k, v]) => `${k} ×${v}`).join(', ') || 'none confident', highest: conf.length ? pct(Math.max(...conf.map(r => r.confidence))) : '—', check: q.join(', ')});
+      const pr = conf.length ? 'A' : rev.length ? 'B' : 'C', q = quality(img), c = document.createElement('canvas'); drawFindings(c, img, kept, 900); const url = c.toDataURL('image/jpeg', 0.82);
+      rows.push({photo: files[i].name, priority: pr, confident: conf.length, review: rev.length, findings: Object.entries(cnt).map(([k, v]) => `${k} ×${v}`).join(', ') || 'none confident',
+        highest: conf.length ? pct(Math.max(...conf.map(r => r.confidence))) : '—', check: q.join(', ')});
       const detail = [...kept].sort((a, b) => (a.status !== 'confident') - (b.status !== 'confident') || b.confidence - a.confidence).slice(0, 12)
-        .map(r => `<li>${esc(r.finding)} — ${pct(r.confidence)} (${esc(r.status)})</li>`).join('') || '<li>No finding.</li>';
+        .map(r => `<li>${esc(r.finding)}: ${pct(r.confidence)} (${esc(r.status)})</li>`).join('') || '<li>No finding.</li>';
       sections.push({pr, nc: conf.length, nr: rev.length, name: files[i].name, url,
-        html: `<div class="photo"><b>${esc(files[i].name)}</b> · <span class="p${pr}">Priority ${PRIORITY[pr]}</span>${q.length ? ' · photo check: ' + esc(q.join(', ')) : ''}<br><img src="${url}"><ul>${detail}</ul></div>`});
+        html: `<div class="photo"><b>${esc(files[i].name)}</b>. <span class="p${pr}">Priority ${PRIORITY[pr]}</span>${q.length ? '. Photo check: ' + esc(q.join(', ')) : ''}<br><img src="${url}" alt=""><ul>${detail}</ul></div>`});
     }
     const rank = r => ({A: 0, B: 1, C: 2}[r.priority] ?? 3);
     rows.sort((a, b) => rank(a) - rank(b) || b.confident - a.confident || b.review - a.review);
@@ -374,105 +716,160 @@ async function makeReport() {
     const nA = rows.filter(r => r.priority === 'A').length, nB = rows.filter(r => r.priority === 'B').length, nC = rows.filter(r => r.priority === 'C').length;
     const types = {}; rows.forEach(r => { if (r.findings !== 'none confident' && r.findings !== 'could not open') r.findings.split(', ').forEach(s => { const k = s.split(' ×')[0]; types[k] = (types[k] || 0) + 1; }); });
     const found = Object.entries(types).map(([k, v]) => `${k} (${v} photo${v !== 1 ? 's' : ''})`).join(', ') || 'none';
-    const now = new Date(), stamp = now.toISOString().slice(0, 16).replace('T', ' ');
-    const meta = [['Structure / bridge ID', $('r_struct').value], ['Element / location', $('r_elem').value], ['Inspector', $('r_insp').value], ['Inspection date', $('r_date').value],
-                  ['Notes', $('r_notes').value], ['Analysis', `${CFG.model.label} · squares of ${pct(tile)} of the shorter side · on the inspector's device`], ['Generated', `${stamp} · tool ${CFG.version}`]];
-    const table = '<table><tr><th>#</th><th>Photo</th><th>Priority</th><th>Confident areas</th><th>Review areas</th><th>Findings</th><th>Highest confidence</th><th>Photo check</th></tr>' +
+    const now = new Date(), stamp = `${now.toLocaleDateString()} ${now.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}`;
+    const netTxt = keys.length > 1 ? `all ${keys.length} networks together (${keys.map(k => MODELS[k].label).join(', ')})` : MODELS[keys[0]].label;
+    const meta = [['Structure or bridge ID', $('r_struct').value], ['Element or location', $('r_elem').value], ['Inspector', $('r_insp').value], ['Inspection date', $('r_date').value], ['Notes', $('r_notes').value],
+      ['Analysis', `${netTxt}; squares of ${pct(tile)} of the shorter side; run on the inspector's device`], ['Generated', `${stamp}, tool version ${CFG.version}`]];
+    const table = '<table><tr><th>#</th><th>Photo</th><th>Priority</th><th>Confident areas</th><th>Areas to check</th><th>Findings</th><th>Highest confidence</th><th>Photo check</th></tr>' +
       rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.photo)}</td><td>${r.priority}</td><td>${r.confident}</td><td>${r.review}</td><td>${esc(r.findings)}</td><td>${r.highest}</td><td>${esc(r.check)}</td></tr>`).join('') + '</table>';
-    const html = `<!doctype html><html><head><meta charset="utf-8"><title>AI-DAS photo screening report</title><style>${REPORT_CSS}</style></head><body>
-<div class="top"><div><h1>Bridge photo screening report</h1><div class="small">AI-DAS Bridge Defect Assistant · AI4RISE Lab, Kennesaw State University</div></div><div class="small">${esc(stamp)}</div></div>
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Bridge photo screening report</title><style>${REPORT_CSS}</style></head><body>
+<div class="top"><div><h1>Bridge photo screening report</h1><div class="small">AI-DAS Bridge Defect Assistant, AI4RISE Lab, Kennesaw State University</div></div><div class="small">${esc(stamp)}</div></div>
 <div class="note"><b>Screening aid, not an inspection.</b> This report sorts photos so that a qualified inspector can review the most relevant ones first. It does not rate condition, measure defects, or replace the inspector's judgment.</div>
 <h2>Inspection details</h2><table>${meta.map(([k, v]) => `<tr><th style="width:28%">${esc(k)}</th><td>${esc(v) || '—'}</td></tr>`).join('')}</table>
-<h2>Summary</h2><div class="kpis"><div class="kpi"><b>${rows.length}</b>photos analyzed</div><div class="kpi"><b>${nA}</b>with confident findings (A)</div><div class="kpi"><b>${nB}</b>engineer review only (B)</div><div class="kpi"><b>${nC}</b>nothing found (C)</div></div>
-<p class="small">Defect types found with confidence: ${esc(found)}.</p><h2>Review order</h2>${table}
-<h2>Photos</h2><p class="small">Filled squares: confident findings (color = defect type). Dashed amber squares: the network is not sure — engineer review. A square marks an area, not the outline of the defect.</p>
+<h2>Summary</h2><div class="kpis"><div class="kpi"><b>${rows.length}</b>photos analyzed</div><div class="kpi"><b>${nA}</b>with confident findings (A)</div><div class="kpi"><b>${nB}</b>a person should check (B)</div><div class="kpi"><b>${nC}</b>nothing found (C)</div></div>
+<p class="small">Defect types found with confidence: ${esc(found)}.${STOP3 ? ' The analysis was stopped early.' : ''}</p><h2>Review order</h2>${table}
+<h2>Photos</h2><p class="small">Filled squares: confident findings (color = defect type). Dashed squares: the network is not sure, so a person should check. A square marks an area, not the outline of the defect.</p>
 ${sections.map(s => s.html).join('\n')}
 <h2>How to read this report</h2><p class="small">${esc(CFG.about)} Confidence is calibrated: answers given with 80% confidence were right about 80% of the time on validation photos. An area is marked confident only when the confidence reaches the level at which the network was right about 9 times in 10 on validation photos.</p>
 <p class="small">Data: GYU-DET (Li et al., 2025, <i>Scientific Data</i> 12:1101). Photos were analyzed on the inspector's device and were not uploaded.</p></body></html>`;
-    const csv = ['review_order,photo,priority,confident_areas,review_areas,findings,highest_confidence,photo_check',
+    const csv = ['review_order,photo,priority,confident_areas,areas_to_check,findings,highest_confidence,photo_check',
       ...rows.map((r, i) => [i + 1, r.photo, r.priority, r.confident, r.review, r.findings, r.highest, r.check].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\n');
-    LAST_REPORT = {html, csv, name: `ai_das_report_${now.toISOString().slice(0, 19).replace(/[-:T]/g, '')}`};
-    $('out3').innerHTML = `<div class="kpis"><div><b>${rows.length}</b><span>photos</span></div><div><b>${nA}</b><span>confident findings</span></div><div><b>${nB}</b><span>engineer review</span></div><div><b>${nC}</b><span>nothing found</span></div></div>
-      <div class="row2"><button class="btn" id="dlh">Download report (HTML)</button><button class="btn ghost" id="prt">Print or save as PDF</button></div><button class="btn ghost" id="dlc">Download table (CSV)</button>
-      <div class="tscroll" style="margin-top:12px">${table.replace('<table>', '<table class="t">')}</div>
-      <div class="thumbs">${sections.map(s => `<figure><img src="${s.url}" alt=""><figcaption>${esc(s.name)} · priority ${s.pr}</figcaption></figure>`).join('')}</div>`;
-    showResult($('out3'));
-    $('dlh').onclick = () => download(LAST_REPORT.html, LAST_REPORT.name + '.html', 'text/html');
-    $('dlc').onclick = () => download(LAST_REPORT.csv, LAST_REPORT.name + '.csv', 'text/csv');
-    $('prt').onclick = () => { const w = window.open('', '_blank'); if (!w) return; w.document.write(LAST_REPORT.html); w.document.close(); w.onload = () => w.print(); setTimeout(() => w.print(), 800); };
-    $('st3').textContent = files.length < FILES3.length ? `Only the first ${files.length} photos were analyzed.` : 'Done — the photos that need attention come first.';
-  } catch (e) { $('st3').textContent = 'Something went wrong: ' + e.message; console.error(e); }
-  $('go3').disabled = false;
+    const base = `ai_das_report_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+    LAST = {html, csv, name: base};
+    $('out3').innerHTML = `<h2 style="font-size:1.35rem;margin-bottom:12px">Report ready</h2><div class="kpis"><div><b>${rows.length}</b><span>photos</span></div><div><b class="prio A">${nA}</b><span>confident findings</span></div>
+      <div><b class="prio B">${nB}</b><span>a person should check</span></div><div><b class="prio C">${nC}</b><span>nothing found</span></div></div>
+      <div class="rowbtn"><button class="btn" id="dlh">Download the report</button><button class="btn quiet" id="prt">Print or save as PDF</button><button class="btn quiet" id="dlc">Download the table (CSV)</button></div>
+      <div class="tscroll">${table.replace('<table>', '<table class="t">')}</div>
+      <div class="thumbs">${sections.map(s => `<figure><img src="${s.url}" alt="${esc(s.name)} with marked areas"><figcaption>${esc(s.name)}: priority <span class="prio ${s.pr}">${s.pr}</span></figcaption></figure>`).join('')}</div>`;
+    $('dlh').onclick = () => download(LAST.html, LAST.name + '.html', 'text/html');
+    $('dlc').onclick = () => download(LAST.csv, LAST.name + '.csv', 'text/csv');
+    $('prt').onclick = () => { const w = window.open('', '_blank'); if (!w) { $('st3').textContent = 'Allow pop-ups for this page to print, or download the report and print it.'; return; } w.document.write(LAST.html); w.document.close(); setTimeout(() => w.print(), 700); };
+    $('st3').textContent = STOP3 ? 'Stopped. The report covers the photos analyzed so far.' : files.length < FILES3.length ? `Only the first ${files.length} photos were analyzed.` : 'Done. The photos that need attention come first.';
+    $('pg3').style.width = '100%'; showResult($('out3'));
+  } catch (e) { $('st3').textContent = 'Could not make the report: ' + e.message + '. Check the connection and try again.'; console.error(e); }
+  $('go3').disabled = false; $('stop3').hidden = true;
 }
 function download(text, name, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
 
-// ------------------------------------------------------------------ pages
+// ------------------------------------------------------------------ reading pages
 function pages() {
-  const ev = CFG.evidence || {}, m = CFG.model;
-  const nets = (ev.networks || []).map(r => `<tr><td>${esc(r.network)}${r.network === m.label ? ' <b>(in this tool)</b>' : ''}</td><td>${esc(r.accuracy)}</td><td>${esc(r.macro_f1)}</td><td>${esc(r.balanced_accuracy)}</td><td>${esc(r.pointing_game)}</td><td>${esc(r.params)}</td></tr>`).join('');
-  let pc = ''; const pcs = ev.per_class || {}, keys = Object.keys(pcs);
-  if (keys.length) { const cols = Object.keys(pcs[keys[0]]);
-    pc = `<h3>F1 score by defect type (official test set, mean ± SD over three runs)</h3><div class="tscroll"><table class="t"><tr><th>Defect type</th>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>` +
-      keys.map(k => `<tr><td>${esc(k)}</td>${cols.map(c => `<td>${esc(pcs[k][c])}</td>`).join('')}</tr>`).join('') + '</table></div>'; }
-  $('perf').innerHTML = `<h3>How reliable is it?</h3><p class="muted">${esc(ev.test_note || '')}</p><div class="tscroll"><table class="t"><tr><th>Network</th><th>Accuracy</th><th>Macro F1</th><th>Balanced accuracy</th><th>Heat-map on the defect (pointing game)</th><th>Parameters</th></tr>${nets}</table></div>
-    <h3>The network in this tool</h3><p>This free version runs <b>${esc(m.label)}</b> (${esc(m.run)}) inside your browser: the smallest and fastest of our five networks, and the one whose heat-maps fell on the annotated defect most often. It is not the most accurate one — the full version (five-network consensus) needs a server.</p>
-    <div class="tscroll"><table class="t"><tr><th>Accuracy (official test)</th><th>Macro F1 (official test)</th><th>Answers without review at</th><th>…which covers</th><th>…and was right</th></tr>
-    <tr><td>${pct(m.official_accuracy, 1)}</td><td>${pct(m.official_macro_f1, 1)}</td><td>${pct(m.threshold)}</td><td>${pct(m.coverage)}</td><td>${pct(m.answered_accuracy)}</td></tr></table></div>
-    <p class="muted">Coverage and "right" are measured on ${esc(CFG.calibration || 'validation patches')} the network did not train on. Below the threshold the tool asks for engineer review.</p>${pc}` +
-    ((ev.findings || []).length ? `<h3>What our study found</h3><ul>${ev.findings.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '') +
-    ((ev.limits || []).length ? `<h3>Limits — read before use</h3><ul>${ev.limits.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '');
-  $('guide').innerHTML = `<p class="muted">The visual scale used in the AI-DAS project. It describes what a defect <b>looks like</b>; it is not a condition rating (that needs measurements such as crack width and spall depth).</p>
+  const ev = CFG.evidence || {}, ens = CFG.ensemble || {};
+  const avail = new Set(KEYS.map(k => MODELS[k].label));
+  const nets = (ev.networks || []).map(r => `<tr${avail.has(r.network) ? '' : ''}><td><b>${esc(r.network)}</b></td><td>${esc(r.accuracy)}</td><td>${esc(r.macro_f1)}</td><td>${esc(r.balanced_accuracy)}</td><td>${esc(r.pointing_game)}</td><td>${esc(r.params)}</td></tr>`).join('');
+  const inTool = KEYS.map(k => { const m = MODELS[k]; return `<tr><td><b>${esc(m.label)}</b>${roleOf(k) ? `<br><span class="muted">${esc(roleOf(k))}</span>` : ''}</td><td>${pct(m.official_accuracy, 1)}</td><td>${pct(m.official_macro_f1, 1)}</td><td>${pct(m.threshold)}</td><td>${pct(m.coverage)}</td><td>${pct(m.answered_accuracy)}</td><td>${mb(m.bytes)}</td></tr>`; }).join('') +
+    (KEYS.length > 1 ? `<tr><td><b>All five together</b><br><span class="muted">average of the calibrated answers</span></td><td>—</td><td>—</td><td>${pct(ens.threshold)}</td><td>${pct(ens.coverage)}</td><td>${pct(ens.answered_accuracy)}</td><td>${mb(KEYS.reduce((a, k) => a + MODELS[k].bytes, 0))}</td></tr>` : '');
+  let pc = ''; const pcs = ev.per_class || {}, ks = Object.keys(pcs);
+  if (ks.length) { const cols = Object.keys(pcs[ks[0]]);
+    pc = `<h2>F1 score by defect type</h2><p class="muted">Official test set, mean ± SD over three training runs.</p><div class="tscroll"><table class="t"><tr><th>Defect type</th>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>` +
+      ks.map(k => `<tr><td><span class="dot" style="background:${COLORS[k] || '#6b7680'}"></span>${esc(k)}</td>${cols.map(c => `<td>${esc(pcs[k][c])}</td>`).join('')}</tr>`).join('') + '</table></div>'; }
+  $('v-reliable').innerHTML = `<h1>How reliable is it?</h1><p class="lead">How often each network was right on photos it had never seen, and how this tool decides when to ask for a person.</p>
+    <h2>The networks in this tool</h2><div class="tscroll"><table class="t"><tr><th>Network</th><th>Accuracy (official test)</th><th>Macro F1 (official test)</th><th>Answers on its own from</th><th>Share answered on its own</th><th>Right when it answered</th><th>Download</th></tr>${inTool}</table></div>
+    <p class="muted" style="font-size:.9rem;margin-top:10px">The last three columns come from ${esc(CFG.calibration || 'validation patches')} the networks did not train on. Below the confidence in the fourth column the tool asks a person to check. With all five networks, at least three must also agree.</p>
+    <h2>All networks in the study</h2><p class="muted">${esc(ev.test_note || '')}</p><div class="tscroll"><table class="t"><tr><th>Network</th><th>Accuracy</th><th>Macro F1</th><th>Balanced accuracy</th><th>Heat-map on the defect (pointing game)</th><th>Parameters</th></tr>${nets}</table></div>${pc}` +
+    ((ev.findings || []).length ? `<h2>What the study found</h2><ul>${ev.findings.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '') +
+    ((ev.limits || []).length ? `<h2>Limits to know before using it</h2><ul>${ev.limits.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '');
+  $('v-guide').innerHTML = `<h1>Defect guide</h1><p class="lead">The six defect types the networks know, and the visual scale used in the AI-DAS project. The scale describes what a defect looks like; it is not a condition rating, which needs measurements such as crack width and spall depth.</p>
     <div class="tscroll"><table class="t"><tr><th>Defect</th><th>What it is</th><th>Low</th><th>Medium</th><th>High</th><th>Why it matters</th></tr>` +
-    Object.entries(GUIDE).map(([k, v]) => `<tr><td><span class="dot" style="background:${COLOURS[k]}"></span> <b>${esc(k)}</b></td>${v.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('') + '</table></div>';
-  $('about').innerHTML = `<h3>About this tool</h3><p>${esc(CFG.about)}</p><h3>How to read the answers</h3><ul>
-    <li><b>Calibrated confidence</b> — answers given with 80% confidence were right about 80% of the time on validation photos.</li>
-    <li><b>Engineer review</b> — the confidence is below the level at which the network was right about 9 times in 10. A qualified person should look.</li>
-    <li><b>Heat-map (Grad-CAM)</b> — the regions that pushed the network towards the answer. A hint, not proof.</li>
-    <li><b>Photo check</b> — dark, over-exposed, blurry or tiny photos lower accuracy.</li></ul>
-    <h3>Privacy</h3><p>Everything runs in this browser. Photos are never uploaded; the page only downloads the network (${esc(m.size_mb)} MB) and the analysis software once. Reports are created on your device.</p>
-    <h3>Credits</h3><p>AI-DAS (AI-Driven Damage Assessment of Structures), AI4RISE Lab, Kennesaw State University — Sophomore Scholars research project. Data: GYU-DET (Li et al., 2025, <i>Scientific Data</i> 12:1101). Version ${esc(CFG.version)}.</p>`;
-  $('foot').textContent = `AI-DAS Bridge Defect Assistant ${CFG.version} · research prototype · not a substitute for a qualified bridge inspection`;
+    Object.entries(GUIDE).map(([k, v]) => `<tr><td><span class="dot" style="background:${COLORS[k]}"></span><b>${esc(k)}</b></td>${v.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('') + '</table></div>';
+  $('v-about').innerHTML = `<h1>About this tool</h1><p class="lead">${esc(CFG.about)}</p>
+    <h2>How to read the answers</h2><ul><li><b>Calibrated confidence.</b> Answers given with 80% confidence were right about 80% of the time on validation photos.</li>
+    <li><b>A person should check.</b> The confidence is below the level at which the network was right about 9 times in 10, or the five networks disagree.</li>
+    <li><b>Heat-map (Grad-CAM).</b> The regions that pushed a network toward its answer. A hint, not proof.</li>
+    <li><b>Photo check.</b> Dark, over-exposed, blurry or tiny photos lower accuracy.</li></ul>
+    <h2>Privacy</h2><p>Everything runs in this browser. Photos are never uploaded. The page downloads the analysis software and the networks you choose once, and keeps them in this browser so the next visit starts quickly. Reports are created on your device.</p>
+    <h2>Credits</h2><p>AI-DAS (AI-Driven Damage Assessment of Structures), AI4RISE Lab, Kennesaw State University, Sophomore Scholars research project. Data: GYU-DET (Li et al., 2025, <i>Scientific Data</i> 12:1101). Version ${esc(CFG.version)}.</p>`;
+  $('foot2').textContent = `Version ${CFG.version}. Data: GYU-DET (Li et al., 2025, Scientific Data 12:1101). AI4RISE Lab, Kennesaw State University.`;
   $('maxp').textContent = CFG.max_photos || 40;
 }
 
+// ------------------------------------------------------------------ network picker
+function roleOf(k) { const r = CFG.roles || {}, t = [];
+  if (k === r.best) t.push('most accurate on the official test');
+  if (k === r.fast) t.push('fastest');
+  if (k === r.heatmap) t.push('heat-maps most often on the defect');
+  return t.join(', '); }
+function modeName(mode) { return mode === ALL ? 'All five together' : MODELS[mode].label; }
+async function openPicker() {
+  const modes = (KEYS.length > 1 ? [ALL] : []).concat([CFG.roles.best, CFG.roles.fast].filter((k, i, a) => k && MODELS[k] && a.indexOf(k) === i), KEYS.filter(k => k !== CFG.roles.best && k !== CFG.roles.fast));
+  const ens = CFG.ensemble || {};
+  $('opts').innerHTML = modes.map(mode => {
+    const keys = keysOf(mode), bytes = keys.reduce((a, k) => a + MODELS[k].bytes, 0);
+    let role, stats;
+    if (mode === ALL) { role = 'Most careful: averages all five and asks for a person when they disagree. Slower; best on a laptop.';
+      stats = ens.coverage != null ? `On validation photos it answered ${pct(ens.coverage)} on its own` + (ens.answered_accuracy != null ? ` and was right ${pct(ens.answered_accuracy)} of those times.` : '.') : ''; }
+    else { const m = MODELS[mode], r = roleOf(mode); role = r ? r[0].toUpperCase() + r.slice(1) + '.' : 'One of the five study networks.';
+      stats = `Official test: ${pct(m.official_accuracy, 1)} accuracy, ${pct(m.official_macro_f1, 1)} macro F1.` + (m.coverage != null ? ` Answers ${pct(m.coverage)} on its own` + (m.answered_accuracy != null ? `, right ${pct(m.answered_accuracy)} of those times.` : '.') : ''); }
+    return `<button class="opt" role="radio" aria-checked="${mode === MODE}" data-m="${mode}"><span class="radio"></span><span class="nm">${esc(modeName(mode))}</span>
+      <span class="size" data-size="${mode}">${mb(bytes)}</span><span class="role">${esc(role)}</span>${stats ? `<span class="stats">${esc(stats)}</span>` : ''}</button>`; }).join('');
+  $('pk-f').textContent = 'Sizes are one-time downloads. On a phone, one network is the better choice.';
+  $('opts').querySelectorAll('.opt').forEach(b => b.onclick = () => { setMode(b.dataset.m); $('picker').close(); });
+  $('picker').showModal();
+  for (const mode of modes) { const keys = keysOf(mode); const saved = (await Promise.all(keys.map(isSaved))).every(Boolean);
+    const el = $('opts').querySelector(`[data-size="${mode}"]`); if (saved && el) { el.textContent = 'Saved here'; el.classList.add('saved'); } }
+}
+function setMode(mode) {
+  if (!(mode === ALL && KEYS.length > 1) && !MODELS[mode]) mode = CFG.default_mode && MODELS[CFG.default_mode] ? CFG.default_mode : KEYS[0];
+  const changed = MODE !== null && MODE !== mode; MODE = mode; store.set('ai-das-mode', mode);
+  $('netname').textContent = modeName(mode);
+  if (!changed) return;
+  if (IMG1) runCheck(); else intro1();
+  if (!IMG2) intro2();
+}
+
 // ------------------------------------------------------------------ wiring
-function dropZone(zone, inputs, onFiles) {
-  zone.addEventListener('click', e => { if (!e.target.closest('label,input')) inputs[inputs.length - 1].click(); });
-  for (const input of inputs) input.addEventListener('change', () => { input.files.length && onFiles([...input.files]); input.value = ''; });
-  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
-  zone.addEventListener('dragleave', () => zone.classList.remove('over'));
-  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('over'); const f = [...e.dataTransfer.files].filter(f => f.type.startsWith('image/')); f.length && onFiles(f); });
+function show(v) {
+  document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  document.querySelectorAll('nav [data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  const bm = document.querySelector('.bottom [data-v="' + v + '"]'); if (!bm) $('morebtn').setAttribute('aria-current', 'page'); else $('morebtn').removeAttribute('aria-current');
+  $('menu').hidden = true; $('morebtn').setAttribute('aria-expanded', 'false'); $('moretop').setAttribute('aria-expanded', 'false');
+  $('moretop').toggleAttribute('aria-current', ['reliable', 'guide', 'about'].includes(v)); if (['reliable', 'guide', 'about'].includes(v)) $('moretop').setAttribute('aria-current', 'page');
+  if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  window.scrollTo(0, 0);
 }
-function showIn(zone, img) {
-  let im = zone.querySelector('img.preview');
-  if (!im) { im = new Image(); im.className = 'preview'; im.alt = 'the chosen photo'; zone.prepend(im); }
-  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); im.src = c.toDataURL('image/jpeg', 0.85);
-  zone.querySelector('b').textContent = 'Photo ready'; zone.querySelector('.muted').textContent = 'choose another photo to replace it';
+function stageDrop(stage, onFile) {
+  stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('over'); });
+  stage.addEventListener('dragleave', () => stage.classList.remove('over'));
+  stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('over'); const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); f && onFile(f); });
 }
-function warmUp(statusEl, bar) { loadModel(t => statusEl.textContent = t, bar).catch(e => statusEl.textContent = 'Could not load the network: ' + e.message); }
-async function useFile1(f) { IMG1 = limited(await decode(f), 1024); showIn($('drop1'), IMG1); $('go1').disabled = false; $('go1').textContent = 'Analyze photo'; warmUp($('st1'), $('pg1')); }
-async function useFile2(f) { IMG2 = limited(await decode(f), 1600); showIn($('drop2'), IMG2); $('go2').disabled = false; warmUp($('st2'), $('pg2')); }
-async function exampleTo(url, which) { const b = await (await fetch(url)).blob(); const f = new File([b], url.split('/').pop(), {type: b.type || 'image/jpeg'}); which === 1 ? useFile1(f) : useFile2(f); }
+function bindInput(input, onFiles) { input.addEventListener('change', () => { input.files.length && onFiles([...input.files]); input.value = ''; }); }
+function keyActivate(el) { el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); (el.querySelector('input') || el).click(); } }); }
+async function exampleFile(url) { const b = await (await fetch(url)).blob(); return new File([b], url.split('/').pop(), {type: b.type || 'image/jpeg'}); }
+function examples(id, list, use, label) {
+  for (const u of list || []) { const b = document.createElement('button'); b.title = 'Use this example'; b.setAttribute('aria-label', label);
+    const im = new Image(); im.src = u; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); b.onclick = async () => use(await exampleFile(u)); $(id).appendChild(b); }
+}
 async function main() {
-  CFG = await (await fetch('config.json')).json(); CLASSES = CFG.class_names; BG = CFG.background_id;
-  pages();
-  document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
-    document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + b.dataset.t)); }));
-  dropZone($('drop1'), [$('cam1'), $('file1')], f => useFile1(f[0])); dropZone($('drop2'), [$('cam2'), $('file2')], f => useFile2(f[0]));
-  dropZone($('drop3'), [$('file3')], f => { FILES3 = f; $('n3').textContent = `${f.length} photo${f.length !== 1 ? 's' : ''} selected`; $('go3').disabled = false; warmUp($('st3'), $('pg3')); });
-  (CFG.examples || []).forEach(u => { const im = new Image(); im.src = u; im.alt = 'Example close-up from GYU-DET'; im.title = 'Use this example'; im.onclick = () => exampleTo(u, 1); $('ex1').appendChild(im); });
-  (CFG.photo_examples || []).forEach(u => { const im = new Image(); im.src = u; im.alt = 'Example photo from GYU-DET'; im.title = 'Use this example'; im.onclick = () => exampleTo(u, 2); $('ex2').appendChild(im); });
-  document.querySelectorAll('.pick label').forEach(l => { l.tabIndex = 0; l.setAttribute('role', 'button');
-    l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); l.querySelector('input').click(); } }); });
-  document.querySelectorAll('.examples img').forEach(im => { im.tabIndex = 0; im.setAttribute('role', 'button');
-    im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); im.click(); } }); });
-  $('go1').onclick = closeUp; $('go2').onclick = scan; $('go3').onclick = makeReport;
-  $('thr1').oninput = () => $('thr1v').textContent = parseFloat($('thr1').value) > 0 ? pct(parseFloat($('thr1').value)) : 'calibrated';
-  $('tile2').oninput = () => $('tile2v').textContent = pct(parseFloat($('tile2').value)); $('tile3').oninput = () => $('tile3v').textContent = pct(parseFloat($('tile3').value));
+  CFG = await (await fetch('config.json', {cache: 'no-cache'})).json(); CLASSES = CFG.class_names; BG = CFG.background_id;
+  for (const m of CFG.models) MODELS[m.key] = m; KEYS = CFG.models.map(m => m.key); CFG.roles = CFG.roles || {};
+  const saved = store.get('ai-das-mode'); setMode(saved && (saved === ALL ? KEYS.length > 1 : MODELS[saved]) ? saved : CFG.default_mode);
+  pages(); intro1(); intro2();
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+  const toggleMenu = (btn, atTop) => { const open = $('menu').hidden; $('menu').hidden = !open; $('menu').classList.toggle('attop', atTop); btn.setAttribute('aria-expanded', String(open)); };
+  $('morebtn').onclick = () => toggleMenu($('morebtn'), false); $('moretop').onclick = () => toggleMenu($('moretop'), true);
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); show(g.dataset.go); }
+    if (!$('menu').hidden && !e.target.closest('#menu,#morebtn,#moretop')) { $('menu').hidden = true; $('morebtn').setAttribute('aria-expanded', 'false'); $('moretop').setAttribute('aria-expanded', 'false'); } });
+  $('netbtn').onclick = openPicker; $('pk-x').onclick = () => $('picker').close();
+  $('picker').addEventListener('click', e => { if (e.target === $('picker')) $('picker').close(); });
+  [$('cam1'), $('file1'), $('file1b')].forEach(i => bindInput(i, f => useFile1(f[0])));
+  [$('cam2'), $('file2'), $('file2b')].forEach(i => bindInput(i, f => useFile2(f[0])));
+  stageDrop($('stage1'), useFile1); stageDrop($('stage2'), useFile2);
+  document.querySelectorAll('label.btn').forEach(keyActivate);
+  examples('ex1', CFG.examples, useFile1, 'Use this example close-up'); examples('ex2', CFG.photo_examples, f => { show('scan'); useFile2(f); }, 'Use this example photo');
+  $('wipe1').addEventListener('input', () => setSplit($('wipe1').value));
+  $('stop2').onclick = () => { STOP2 = true; }; $('again2').onclick = runScan;
+  const d3 = $('drop3'), f3 = $('file3');
+  d3.onclick = e => { if (e.target !== f3) f3.click(); }; keyActivate(d3);
+  d3.addEventListener('dragover', e => { e.preventDefault(); d3.classList.add('over'); }); d3.addEventListener('dragleave', () => d3.classList.remove('over'));
+  const take3 = fs => { FILES3 = fs.filter(f => f.type.startsWith('image/')); $('n3').textContent = `${FILES3.length} photo${FILES3.length !== 1 ? 's' : ''} ready. Choose again to replace them.`;
+    $('files3').innerHTML = ''; FILES3.slice(0, 24).forEach(f => { const im = new Image(); im.src = URL.createObjectURL(f); im.alt = ''; $('files3').appendChild(im); });
+    $('go3').disabled = !FILES3.length; };
+  d3.addEventListener('drop', e => { e.preventDefault(); d3.classList.remove('over'); take3([...e.dataTransfer.files]); }); bindInput(f3, take3);
+  $('go3').onclick = makeReport; $('stop3').onclick = () => { STOP3 = true; };
+  $('tile3').oninput = () => { TILE3 = parseFloat($('tile3').value); $('tile3v').textContent = pct(TILE3); };
   { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); $('r_date').value = d.toISOString().slice(0, 10); }
+  const start = location.hash.slice(1); if (['check', 'scan', 'report', 'reliable', 'guide', 'about'].includes(start)) show(start);
 }
-main().catch(e => { document.body.insertAdjacentHTML('afterbegin', `<p style="padding:12px;color:#b91c1c">Could not start: ${esc(e.message)}</p>`); console.error(e); });
+main().catch(e => { document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="note">The tool could not start: ${esc(e.message)}. Reload the page; if it keeps happening, the site may be missing a file.</p>`); console.error(e); });
 </script>
 </body>
 </html>
